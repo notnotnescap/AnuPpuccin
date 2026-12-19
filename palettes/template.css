@@ -7,9 +7,7 @@
    1. Copy this file into your vault's snippet folder
       (<vault>/.obsidian/snippets/) and enable it under
       Settings → Appearance → CSS snippets.
-   2. Pick a free slot class below: ctp-custom-1 through
-      ctp-custom-5. Each installed palette should use its own slot.
-   3. Select the matching entry ("Custom 1" … "Custom 5") under
+   2. Select "Custom Snippet" under
       Style Settings → Colors → Dark Theme / Light Theme.
 
    Notes:
@@ -18,13 +16,15 @@
      themed color pickers show your palette.
    - Delete the light or dark block if your palette only targets
      one mode.
+   - If you install several palettes, only enable one snippet at a
+     time — they all target the same `ctp-custom` class.
    - Your palette survives theme updates and is overridden only by
      explicit Style Settings color overrides (--ctp-custom-*).
    =============================================================== */
 
 /* Dark mode palette (replace the example Catppuccin Mocha values) */
-.theme-dark.ctp-custom-1,
-.ctp-custom-1 .themed-color-wrapper > .theme-dark {
+.theme-dark.ctp-custom,
+.ctp-custom .themed-color-wrapper > .theme-dark {
   --ctp-ext-rosewater: 245, 224, 220;
   --ctp-ext-flamingo: 242, 205, 205;
   --ctp-ext-pink: 245, 194, 231;
@@ -54,8 +54,8 @@
 }
 
 /* Light mode palette (replace the example Catppuccin Latte values) */
-.theme-light.ctp-custom-1,
-.ctp-custom-1 .themed-color-wrapper > .theme-light {
+.theme-light.ctp-custom,
+.ctp-custom .themed-color-wrapper > .theme-light {
   --ctp-ext-rosewater: 222, 149, 132;
   --ctp-ext-flamingo: 221, 120, 120;
   --ctp-ext-pink: 236, 131, 208;

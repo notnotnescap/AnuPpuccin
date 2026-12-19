@@ -182,15 +182,15 @@ The theme supports the colorschemes listed below.
 
 You can define your own color scheme as a standalone CSS snippet, with no theme editing required and a palette that survives theme updates.
 
-### Using the custom slots (recommended)
+### Using the Custom Snippet slot (recommended)
 
-The theme ships with five reserved slots, shown as **Custom 1**–**Custom 5** in the Style Settings dropdown (classes `ctp-custom-1`–`ctp-custom-5`). Install one snippet per palette, then switch between them from **Style Settings → Colors → Dark Theme / Light Theme**.
+The theme ships with a single reserved slot, shown as **Custom Snippet** in the Style Settings dropdown (class `ctp-custom`). Install a palette snippet, select **Custom Snippet** from **Style Settings → Colors → Dark Theme / Light Theme**, and enable the snippet under Settings → Appearance → CSS snippets.
 
 Start from the [palette template](palettes/template.css). A dark palette looks like this:
 
 ```css
-.theme-dark.ctp-custom-1,
-.ctp-custom-1 .themed-color-wrapper > .theme-dark {
+.theme-dark.ctp-custom,
+.ctp-custom .themed-color-wrapper > .theme-dark {
   --ctp-ext-rosewater: 245, 224, 220;
   --ctp-ext-flamingo: 242, 205, 205;
   /* ... all 26 colors ... */
@@ -199,10 +199,10 @@ Start from the [palette template](palettes/template.css). A dark palette looks l
 
 Notes:
 - Colors are comma-separated `r, g, b` triplets (no `rgb()` wrapper).
-- Keep **both** selectors; the second one makes Style Settings' themed color pickers show your palette.
-- Use `.theme-light.ctp-custom-N` instead (or in addition) for a light palette.
-- Each palette should claim its own slot; if two palettes use the same slot, change the class in one of them.
-- If a slot is selected but no snippet defines it, the theme falls back to the default palette.
+- Keep **both** selectors — the second one makes Style Settings' themed color pickers show your palette.
+- Use `.theme-light.ctp-custom` instead (or in addition) for a light palette.
+- If you install several palettes, only enable one snippet at a time — they all target the same `ctp-custom` class.
+- If **Custom Snippet** is selected but no snippet defines it, the theme falls back to the default palette.
 
 ### Self-contained palettes
 
