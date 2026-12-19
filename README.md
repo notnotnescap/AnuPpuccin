@@ -1,48 +1,37 @@
 # NeoPpuccin
-## A theme for [Obsidian](https://obsidian.md)
+## A clean, minimal, highly-customizable [Obsidian](https://obsidian.md) theme with 25+ colorschemes
 
-> **Note**: NeoPpuccin is a relatively new project. It will take a couple of weeks for everything to be documented and set up as intended — thanks for your patience while things are finalized!
+> **Note**: NeoPpuccin is a relatively new project. It will take a couple of weeks for everything to be documented and set up as intended.
 
 > **Note**: Your AnuPpuccin settings are **not** transferred automatically. If you're migrating from AnuPpuccin, use the [settings converter](https://notnotnescap.github.io/NeoPpuccin/tools/settings-converter.html) to convert your exported style settings (or open `tools/settings-converter.html` from this repo directly).
 
 <p align="center"> <img src="assets/gh-preview.webp" alt="Preview"> </p>
 
-NeoPpuccin is a fork of [AnuPpuccin](https://github.com/AnubisNekhet/AnuPpuccin) that aims to continue it's development with bug fixes, new features and more colorschemes. 
+## Table of Contents
 
-NeoPpuccin is a theme for Obsidian that is designed to be minimalistic, clean and easy on the eyes. The theme supports various colorschemes (including [Catppuccin](https://catppuccin.com/)), layouts and features that can be toggled on and off using the [style settings](https://github.com/mgmeyers/obsidian-style-settings) plugin.
+- [Features](#features)
+- [Installation](#installation)
+- [Colorschemes](#colorschemes)
+- [Custom palettes](#custom-palettes)
+- [Previews](#previews)
+- [Integrations](#integrations)
+- [Recommended Fonts](#recommended-fonts)
+- [Contributions](#contributions)
+- [License](#license)
+
+NeoPpuccin is a fork of [AnuPpuccin](https://github.com/AnubisNekhet/AnuPpuccin) that aims to continue its development with bug fixes, new features and more colorschemes. 
+
+NeoPpuccin is a theme for Obsidian designed to be minimalistic, clean and easy on the eyes.
 
 # Features
 
-By default the theme provides a close-to-vanilla Obsidian experience with the Catppuccin colorscheme, but it can be customized to your liking using the [style settings](https://github.com/mgmeyers/obsidian-style-settings) plugin. The theme supports more colorschemes, different layouts and features that can be toggled on and off.
-
+NeoPpuccin aims to provide a close-to-vanilla Obsidian experience with the Catppuccin colorscheme out of the box, which you can then customize to your liking. Everything below can be toggled on and off using the [Style Settings](https://github.com/community-archive/obsidian-style-settings) plugin.
 
 ## Colorschemes
 
 <p align="center"> <img src="assets/gh-colorscheme-preview.webp"> </p>
 
-The theme supports the following colorschemes:
-- Atom
-- Catppuccin (Latte, Frappe, Macchiato, Mocha, Mocha Old)
-- Coffee
-- Biscuit
-- Everforest
-- Flexoki
-- Dracula
-- Gruvbox
-- Nord (Nord Light, Nord Dark, Nord Darker)
-- Notion
-- Kanagawa
-- Luminescence
-- Material Gruvbox
-- Material Mint
-- Rosé Pine (Rosé Pine Dawn, Rosé Pine)
-- Rosebox
-- Royal Velvet
-- Sandy Beaches
-- Solarized
-- thorns
-- Tokyo Night
-- Generic (Dark, AMOLED Dark)
+NeoPpuccin ships with 25+ colorschemes, including [Catppuccin](https://catppuccin.com/), Atom, Dracula, Nord, Rosé Pine and more. See the [colorschemes table](#colorschemes-1) for the full list with light/dark mode support.
 
 ## Layouts
 
@@ -74,9 +63,9 @@ Bold and italic colors can be toggled on and off and can be customised according
 
 ## Custom checkboxes & Speech bubbles
 
-<p align="center"> <img src="assets/gh-checkbox-preview.webp" width="50%"> </p>
+<p align="center"> <img src="assets/gh-checkbox-preview.webp"> </p>
 
-When enabled, checkboxes can have more states than just checked and unchecked. The following table shows the available states and their syntax:
+When enabled, checkboxes can have more states than just checked and unchecked. The speech bubble states (`- [0]` – `- [9]`) render your checkbox as a colored speech bubble. The following table shows the available states and their syntax:
 
 | Syntax  | Description     |
 | ------- | --------------- |
@@ -118,7 +107,7 @@ When enabled, checkboxes can have more states than just checked and unchecked. T
 
 <p align="center"> <img src="assets/gh-colorful-frames-preview.webp"> </p>
 
-Originally adapted from Kepano's [Minimal](https://github.com/kepano/obsidian-minimal) theme, "colorful frame" add some pop to your vault by displaying your accent color Around the edges of the editor and preview panes. The accent color can be changed in the style settings.
+Originally adapted from Kepano's [Minimal](https://github.com/kepano/obsidian-minimal) theme, "colorful frame" adds some pop to your vault by displaying your accent color around the edges of the editor and preview panes. The accent color can be changed in the style settings.
 
 ## Simplified markdown embeds
 
@@ -155,9 +144,13 @@ Go to your theme folder (`.obsidian/themes`) and run:
 ```sh
 git clone git@github.com:notnotnescap/NeoPpuccin.git
 ```
-To compile the theme from source, you will need to have [Sass](https://sass-lang.com/install) installed. Then you can run `sass src/base.scss theme.css` (or `make`) in the root folder.
+The theme folder must be named `NeoPpuccin` (matching `manifest.json`) for Obsidian to pick it up.
+
+To compile the theme from source, you will need to have [Sass](https://sass-lang.com/install) installed. Then run `sass src/base.scss theme.css`, or simply `make` in the root folder, to regenerate `theme.css`.
 
 ## Colorschemes 
+
+The theme supports the colorschemes listed below.
 
 | Theme | Light Mode | Dark Mode | Extra Notes |
 | --- | --- | --- | --- |
@@ -187,7 +180,7 @@ To compile the theme from source, you will need to have [Sass](https://sass-lang
 
 ## Custom palettes
 
-You can define your own color scheme as a standalone CSS snippet — no theme editing required, and your palette survives theme updates.
+You can define your own color scheme as a standalone CSS snippet, with no theme editing required and a palette that survives theme updates.
 
 ### Using the custom slots (recommended)
 
@@ -206,7 +199,7 @@ Start from the [palette template](palettes/template.css). A dark palette looks l
 
 Notes:
 - Colors are comma-separated `r, g, b` triplets (no `rgb()` wrapper).
-- Keep **both** selectors — the second one makes Style Settings' themed color pickers show your palette.
+- Keep **both** selectors; the second one makes Style Settings' themed color pickers show your palette.
 - Use `.theme-light.ctp-custom-N` instead (or in addition) for a light palette.
 - Each palette should claim its own slot; if two palettes use the same slot, change the class in one of them.
 - If a slot is selected but no snippet defines it, the theme falls back to the default palette.
@@ -241,8 +234,7 @@ Enable the toggle from Style Settings. Palettes enabled this way override the dr
 Style Settings color overrides (`--ctp-custom-*`) take precedence over palette colors (`--ctp-ext-*`), which take precedence over the theme's defaults.
 
 <details>
-
-# Previews
+<summary><h2>Previews</h2></summary>
 
 <details>
 <summary><h4>Atom</h4></summary>
@@ -381,10 +373,10 @@ NeoPpuccin includes Minimal's [Cards](https://github.com/kepano/obsidian-minimal
 
 # Contributions
 
-As mentionned at the top, NeoPpuccin is a fork of AnuPpuccin maintained by [AnubisNekhet](https://github.com/AnubisNekhet). You may see the [github page](https://github.com/AnubisNekhet/AnuPpuccin) to see the original theme and its contributors. If you want to contribute to NeoPpuccin, please submit a pull request or open an issue on this repository.
+As mentioned at the top, NeoPpuccin is a fork of AnuPpuccin maintained by [AnubisNekhet](https://github.com/AnubisNekhet). You may see the [github page](https://github.com/AnubisNekhet/AnuPpuccin) to see the original theme and its contributors. If you want to contribute to NeoPpuccin, please submit a pull request or open an issue on this repository.
 
 ## If you like this theme
-You can support me directly on my [my Ko-Fi page](https://ko-fi.com/erd). You can also support AnubisNekhet, the original author of AnuPpuccin, on his [Buy Me a Coffee page](https://www.buymeacoffee.com/anubisnekhet).
+You can support me directly on [my Ko-Fi page](https://ko-fi.com/erd). You can also support AnubisNekhet, the original author of AnuPpuccin, on his [Buy Me a Coffee page](https://www.buymeacoffee.com/anubisnekhet).
 
 # License
 
