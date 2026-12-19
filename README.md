@@ -185,6 +185,61 @@ To compile the theme from source, you will need to have [Sass](https://sass-lang
 | [thorns](https://codeberg.org/rini/thorns) | No | Yes | - |
 | [Tokyo Night](https://github.com/folke/tokyonight.nvim) | No | Yes | - |
 
+## Custom palettes
+
+You can define your own color scheme as a standalone CSS snippet — no theme editing required, and your palette survives theme updates.
+
+### Using the custom slots (recommended)
+
+The theme ships with five reserved slots, shown as **Custom 1**–**Custom 5** in the Style Settings dropdown (classes `ctp-custom-1`–`ctp-custom-5`). Install one snippet per palette, then switch between them from **Style Settings → Colors → Dark Theme / Light Theme**.
+
+Start from the [palette template](palettes/template.css). A dark palette looks like this:
+
+```css
+.theme-dark.ctp-custom-1,
+.ctp-custom-1 .themed-color-wrapper > .theme-dark {
+  --ctp-ext-rosewater: 245, 224, 220;
+  --ctp-ext-flamingo: 242, 205, 205;
+  /* ... all 26 colors ... */
+}
+```
+
+Notes:
+- Colors are comma-separated `r, g, b` triplets (no `rgb()` wrapper).
+- Keep **both** selectors — the second one makes Style Settings' themed color pickers show your palette.
+- Use `.theme-light.ctp-custom-N` instead (or in addition) for a light palette.
+- Each palette should claim its own slot; if two palettes use the same slot, change the class in one of them.
+- If a slot is selected but no snippet defines it, the theme falls back to the default palette.
+
+### Self-contained palettes
+
+Alternatively, a palette can carry its own Style Settings toggle, so it works without the slots:
+
+```css
+/* @settings
+name: My Palette
+id: my-palette-settings
+settings:
+-
+    id: my-palette-toggle
+    title: Enable My Palette
+    type: class-toggle
+    default: false
+*/
+
+.theme-dark.ctp-my-palette,
+.ctp-my-palette .themed-color-wrapper > .theme-dark {
+  --ctp-ext-rosewater: 245, 224, 220;
+  /* ... all 26 colors ... */
+}
+```
+
+Enable the toggle from Style Settings. Palettes enabled this way override the dropdown selection, and if several are enabled at once the last one loaded wins.
+
+### Precedence
+
+Style Settings color overrides (`--ctp-custom-*`) take precedence over palette colors (`--ctp-ext-*`), which take precedence over the theme's defaults.
+
 <details>
 
 # Previews
