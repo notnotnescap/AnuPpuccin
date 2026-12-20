@@ -5,6 +5,12 @@
     --text-highlight-bg: rgba(var(--anp-highlight-color, var(--ctp-yellow)), 0.2);
 }
 
+// Rounded corners for ==highlighted text==
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+    border-radius: 3px;
+}
+
 // Internal links have no underline
 .markdown-rendered .internal-link {
 
