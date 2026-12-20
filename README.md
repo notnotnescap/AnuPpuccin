@@ -1,7 +1,4 @@
-# AnuPpuccin
-## A clean, minimal, highly-customizable [Obsidian](https://obsidian.md) theme with 25+ colorschemes
-
-<p align="center"> <img src="assets/gh-preview.webp" alt="Preview"> </p>
+<p align="center"> <img src="assets/gh-preview.webp" alt="Preview of AnuPpuccin, A clean, minimal, highly-customizable Obsidian theme"> </p>
 
 ## Table of Contents
 
