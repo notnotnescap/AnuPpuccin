@@ -8,11 +8,45 @@ body.anp-border-layout {
     --border-border-style: 1px solid var(--tab-outline-color);
     --anp-border-bottom-padding: var(--anp-border-padding, 20px);
 
+    // Obsidian paints the top tab headers from --tab-container-background, which
+    // defaults to --background-secondary and so left the top strip a shade lighter
+    // than the crust frame. Point that variable (and the side docks' own variant) at
+    // the frame colour, exactly as the card layout does.
+    --tab-container-background: var(--card-background-color);
+
+    // Same scrollbar corner nudge as the card layout: the editor's scrollbar runs under the
+    // rounded top-right corner of the border frame. Nudge the scroll container down and take
+    // the same amount off its top padding so the text stays put.
+    // The `:not(.is-mobile)` is needed for specificity: Obsidian's own
+    // `.view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller`
+    // sets `padding: var(--file-margins)` with five classes and would otherwise keep
+    // the 32px padding, pushing the text down with the margin.
+    &:not(.is-mobile) .workspace-split.mod-root .cm-scroller {
+        margin-top: 12px;
+        padding-top: 20px;
+    }
+
+    .sidebar-toggle-button,
+    .workspace-tabs.mod-top {
+        --tab-container-background: var(--card-background-color);
+        --sidebar-tab-container-background: var(--tab-container-background);
+    }
+
     .horizontal-main-container {
         background-color: var(--card-background-color);
         --titlebar-background: var(--card-background-color);
+        --titlebar-background-focused: var(--card-background-color);
         --ribbon-background: var(--card-background-color);
         --ribbon-background-collapsed: var(--card-background-color);
+    }
+
+    // The ribbon paints its header-height ::before from --titlebar-background, and while the
+    // window is focused Obsidian re-points that at --titlebar-background-focused
+    // (body.is-focused .workspace-ribbon.mod-primary), which we never set — so the top-left
+    // corner of the frame stayed a shade lighter than the rest. Keep both on the frame colour.
+    .workspace-ribbon {
+        --titlebar-background: var(--card-background-color);
+        --titlebar-background-focused: var(--card-background-color);
     }
 
     &.anp-fixed-status-bar {
@@ -183,7 +217,11 @@ body.anp-border-layout {
 
         .workspace-split.mod-left-split {
             background-color: var(--card-background-color);
-            padding-left: calc(var(--anp-border-padding, 20px) - 20px);
+            // No inset here. This used to carry `calc(--anp-border-padding - 20px)` to
+            // make the ribbon plus the padding add up to the border padding, assuming
+            // the 20px-wide ribbon Obsidian drew; the ribbon is wider now, so the inset
+            // only pushed the left band past the ribbon and past the right padding.
+            padding-left: 0;
 
             .workspace-tabs {
                 background-color: var(--card-background-color);
@@ -226,6 +264,17 @@ body.anp-border-layout {
 
         .workspace-split.mod-right-split {
             background-color: var(--card-background-color);
+
+            // Obsidian names the docks by the side they render on, so the vault profile gets
+            // these in whichever block matches where the sidebar currently sits. Without this
+            // one the profile lost its outline and bottom radius whenever the sidebar was on
+            // the right (RTL).
+            .workspace-sidedock-vault-profile {
+                border-top: none;
+                background-color: var(--card-foreground-color);
+                border-right: var(--border-border-style);
+                border-bottom: var(--border-border-style);
+            }
 
             .workspace-tabs {
                 background-color: var(--card-background-color);
@@ -306,18 +355,29 @@ body.anp-border-layout {
         --divider-vertical-height: calc(100% + -1*var(--header-height));
     }
 
-    .workspace-ribbon.mod-left:before {
-        border-bottom: 1px solid var(--card-background-color);
-    }
-
-    .workspace-ribbon.mod-left,
-    .workspace-ribbon.mod-left.is-focused {
-        border-right-color: var(--card-background-color);
-    }
-
     &.is-popout-window {
         .workspace {
-            margin-left: var(--anp-border-padding, 20px);
+            // The ribbon pads that side of the frame; keep it logical so RTL pads its own ribbon side.
+            margin-inline-start: var(--anp-border-padding, 20px);
+        }
+    }
+
+    // The ribbon is what pads the left edge of the frame, so a window without one
+    // (ribbon hidden, or a popout window) would sit flush against that edge while the
+    // right keeps --anp-border-padding. Mirror the right margin there, so both sides
+    // are the same width whether or not the ribbon is shown (#378).
+    &:not(.is-mobile):not(.show-ribbon) {
+        .workspace {
+            margin-inline-start: var(--anp-border-padding, 20px);
+        }
+    }
+
+    // Optionally match the other side too: while the ribbon is shown it is the left
+    // outer spacing, so widen the right one to the same width (#378). Off by default,
+    // because that makes the frame noticeably wider than the border padding.
+    &.anp-match-ribbon-padding:not(.is-mobile).show-ribbon {
+        .workspace {
+            margin-inline-end: var(--ribbon-width, 44px);
         }
     }
 }
@@ -327,10 +387,21 @@ body.anp-border-layout {
 // todo: needs some fixes to enable & look great on tablets
 body.anp-border-layout:not(.is-mobile) {
     .workspace {
-        margin-right: var(--anp-border-padding, 20px);
+        // The ribbon is the outer spacing on its own side, so the border padding belongs on the
+        // opposite one: logical, so RTL puts it on the other side as well.
+        margin-inline-end: var(--anp-border-padding, 20px);
 
         .workspace-split.mod-left-split {
             padding-bottom: var(--anp-border-bottom-padding, 20px);
+
+            // The dock that holds the vault profile takes its bottom corner from the profile, so the
+            // pane above it must stay square there. The other dock has nothing below it and rounds
+            // its own bottom edge.
+            &:not(:has(.workspace-sidedock-vault-profile)) .workspace-tabs:last-child {
+                .workspace-tab-container {
+                    border-bottom-left-radius: var(--anp-border-radius, var(--radius-xl));
+                }
+            }
 
             .workspace-tabs {
                 &.mod-top-left-space {
@@ -348,13 +419,19 @@ body.anp-border-layout:not(.is-mobile) {
         .workspace-split.mod-right-split {
             padding-bottom: var(--anp-border-bottom-padding, 20px);
 
-            .workspace-tabs {
-                &:last-child {
-                    .workspace-tab-container {
-                        border-bottom-right-radius: var(--anp-border-radius, var(--radius-xl));
-                    }
-                }
+            .workspace-sidedock-vault-profile {
+                border-bottom-right-radius: var(--anp-border-radius, var(--radius-xl));
+            }
 
+            // Mirror of the left block: a dock with nothing below it rounds its own bottom edge; the
+            // one holding the vault profile takes that corner from the profile instead.
+            &:not(:has(.workspace-sidedock-vault-profile)) .workspace-tabs:last-child {
+                .workspace-tab-container {
+                    border-bottom-right-radius: var(--anp-border-radius, var(--radius-xl));
+                }
+            }
+
+            .workspace-tabs {
                 &.mod-top-right-space {
                     .workspace-tab-container {
                         border-top-right-radius: var(--anp-border-radius, var(--radius-xl));

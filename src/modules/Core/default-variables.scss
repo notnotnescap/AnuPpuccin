@@ -31,12 +31,10 @@ $accents: "rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach",
     --color-accent-2: rgba(var(--ctp-accent), 0.9);
     --text-selection: rgba(var(--ctp-accent), 0.25);
     --interactive-accent: rgb(var(--ctp-accent));
-    --interactive-accent-hover: rgba(var(--ctp-accent), 0.9);
     --text-accent: rgb(var(--ctp-accent));
     --text-accent-hover: rgb(var(--ctp-accent));
     --text-highlight-bg: rgba(var(--ctp-accent), 0.4);
     --text-highlight-bg-active: rgba(var(--ctp-accent), 0.6);
-    --interactive-accent: rgb(var(--ctp-accent));
     --interactive-accent-rgb: var(--ctp-accent);
     --interactive-accent-hover: rgb(var(--ctp-accent));
     --blockquote-border-color: rgb(var(--ctp-accent));
@@ -149,7 +147,7 @@ $accents: "rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach",
     --background-modifier-cover: rgba(var(--ctp-mantle), 0.4);
 
     &.theme-dark {
-        --canvas-color: var(--ctp-overlay0);
+        --canvas-color: rgb(var(--ctp-overlay0));
     }
 }
 
@@ -163,7 +161,7 @@ $accents: "rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach",
     --background-modifier-cover: #00000022;
 
     &.theme-light {
-        --canvas-color: var(--ctp-overlay0);
+        --canvas-color: rgb(var(--ctp-overlay0));
     }
 }
 
@@ -178,7 +176,7 @@ body {
     --tab-stacked-pane-width: calc(var(--anp-tab-stacked-pane-width, 1) * var(--file-line-width));
     --anp-table-width-pct: 100%;
     --code-background: var(--anp-code-bg-color, var(--background-secondary-alt));
-    --canvas-color: var(--ctp-overlay2);
+    --canvas-color: rgb(var(--ctp-overlay2));
     --card-background-color: rgb(var(--ctp-crust));
     --card-foreground-color: rgb(var(--ctp-base));
     --tab-inactive-color: rgb(var(--ctp-mantle));
@@ -192,18 +190,4 @@ body {
     --pdf-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15), 0 2px 8px transparent;
     --pdf-sidebar-background: var(--background-primary);
     --pdf-thumbnail-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15), 0 2px 8px transparent;
-
-    &.theme-light {
-        --anp-background-image: var(--anp-background-image-light);
-        --anp-custom-bg-brightness: var(--anp-custom-bg-brightness-light);
-        --anp-custom-bg-blur: var(--anp-custom-bg-blur-light);
-        --anp-custom-bg-card-fg-opacity: var(--anp-custom-bg-card-fg-opacity-light);
-    }
-
-    &.theme-dark {
-        --anp-background-image: var(--anp-background-image-dark);
-        --anp-custom-bg-brightness: var(--anp-custom-bg-brightness-dark);
-        --anp-custom-bg-blur: var(--anp-custom-bg-blur-dark);
-        --anp-custom-bg-card-fg-opacity: var(--anp-custom-bg-card-fg-opacity-dark);
-    }
 }

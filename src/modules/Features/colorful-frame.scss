@@ -50,11 +50,9 @@ body.anp-colorful-frame-icon-toggle-dark.theme-dark {
     &.anuppuccin-accent-toggle.anp-colorful-frame {
 
         &:not(.anp-card-layout, .anp-border-layout) .mod-top .workspace-tab-header-container,
-        &:not(.anp-card-layout, .anp-border-layout) .workspace-ribbon.mod-left:before,
         &.anp-card-layout,
         &.anp-card-layout .workspace-tabs.mod-top,
-        &.anp-card-layout .sidebar-toggle-button,
-        &.anp-card-layout .workspace-ribbon.mod-left:before {
+        &.anp-card-layout .sidebar-toggle-button {
             --tab-container-background: rgba(var(--anp-colorful-frame-color, var(--ctp-accent)), var(--anp-colorful-frame-opacity, 1));
             --titlebar-background: rgba(var(--anp-colorful-frame-color, var(--ctp-accent)), var(--anp-colorful-frame-opacity, 1));
         }
@@ -102,9 +100,7 @@ body.anp-colorful-frame-icon-toggle-dark.theme-dark {
     &:not(.anp-card-layout, .anp-border-layout) .mod-top .workspace-tab-header-container,
     &.anp-colorful-frame.anp-card-layout,
     &.anp-colorful-frame.anp-card-layout .workspace-tabs.mod-top,
-    &.anp-colorful-frame.anp-card-layout .sidebar-toggle-button,
-    &.anp-colorful-frame.anp-card-layout .workspace-ribbon.mod-left:before,
-    &:not(.anp-card-layout, .anp-border-layout) .workspace-ribbon.mod-left:before {
+    &.anp-colorful-frame.anp-card-layout .sidebar-toggle-button {
         --tab-container-background: hsla(var(--anp-colorful-frame-color-hsl, var(--color-accent-hsl)), var(--anp-colorful-frame-opacity, 1));
         --titlebar-background: hsla(var(--anp-colorful-frame-color-hsl, var(--color-accent-hsl)), var(--anp-colorful-frame-opacity, 1));
         ;
@@ -236,30 +232,27 @@ body.anp-colorful-frame-icon-toggle-dark.theme-dark {
     height: calc(100% - var(--header-height));
 }
 
-.anp-colorful-frame .sidebar-toggle-button.sidebar-toggle-button {
-    background-color: var(--background-primary) !important;
-}
-
 .anp-colorful-frame .sidebar-toggle-button {
-    padding: var(--size-4-1) !important;
-    background-color: var(--background-primary);
-    --tab-container-background: var(--background-primary) !important;
+    padding: var(--size-4-1);
+    background-color: var(--colorful-frame-color);
+    // The right-hand toggle is .mod-secondary, which Obsidian paints with
+    // var(--tab-container-background). Keep that variable on the frame colour so
+    // both toggles match the rest of the tab-bar icons instead of going dark.
+    --tab-container-background: var(--colorful-frame-color);
+    --sidebar-tab-container-background: var(--colorful-frame-color);
     height: calc(var(--header-height) - 5px);
     margin-right: 0;
     border-radius: 0 0 var(--radius-m) var(--radius-m);
-    border-width: 0 1px 1px 1px;
-    border-style: solid;
-    border-color: var(--tab-outline-color);
-    --icon-color: var(--text-muted);
-    --icon-color-hover: var(--text-muted);
-    --icon-color-active: var(--text-accent);
-    --icon-color-focused: var(--text-normal);
+    --icon-color: var(--colorful-icon-color-alt);
+    --icon-color-hover: var(--colorful-icon-color);
+    --icon-color-active: var(--colorful-icon-color-alt);
+    --icon-color-focused: var(--colorful-icon-color-alt);
 
     .clickable-icon {
-        --icon-color: var(--text-muted) !important;
-        --icon-color-hover: var(--text-muted) !important;
-        --icon-color-active: var(--text-accent) !important;
-        --icon-color-focused: var(--text-normal) !important;
+        --icon-color: var(--colorful-icon-color-alt);
+        --icon-color-hover: var(--colorful-icon-color);
+        --icon-color-active: var(--colorful-icon-color-alt);
+        --icon-color-focused: var(--colorful-icon-color-alt);
     }
 }
 
@@ -282,10 +275,53 @@ body.anp-colorful-frame.anp-card-layout .workspace,
     background-color: var(--tab-container-background);
 }
 
+// In the card layout the coloured frame is the band across the top of the window.
+// The panes below it belong to the workspace, so they keep the card colour instead
+// of inheriting the frame colour, and the ribbon joins the coloured frame.
+body.anp-colorful-frame.anp-card-layout {
+
+    .horizontal-main-container {
+        --ribbon-background: var(--colorful-frame-color);
+        --ribbon-background-collapsed: var(--colorful-frame-color);
+        --titlebar-background: var(--colorful-frame-color);
+        --titlebar-background-focused: var(--colorful-frame-color);
+    }
+
+    .workspace-ribbon {
+        --icon-color: var(--colorful-icon-color);
+        --icon-color-hover: var(--colorful-icon-color-alt);
+        --icon-color-active: var(--colorful-icon-color-alt);
+        --icon-color-focused: var(--colorful-icon-color);
+
+        .clickable-icon:hover {
+            background-color: rgba(var(--ctp-crust), 0.2);
+        }
+
+        .clickable-icon:active {
+            background-color: rgba(var(--ctp-crust), 0.3);
+        }
+    }
+
+}
+
+// Obsidian outlines the active tab with a zero-blur box-shadow, and repeats that
+// ring on the two curve fillers under the tab. Against the colourful frame the ring
+// only makes the tab stand out, so keep the fillers' fill and drop the ring.
+body.anp-colorful-frame .workspace-split .workspace-tab-header-container .workspace-tab-header.is-active {
+    box-shadow: none;
+
+    &::before,
+    &::after {
+        // The .workspace-split step is needed to outrank Obsidian's own
+        // .workspace-split.mod-root rule for these fillers.
+        box-shadow: inset 0 0 0 var(--tab-outline-width) transparent,
+            0 0 0 calc(var(--tab-curve) * 4) var(--tab-background-active);
+    }
+}
+
 .anp-colorful-frame.anp-card-layout,
 .anp-colorful-frame.anp-card-layout .workspace-tab-container,
-.anp-colorful-frame.anp-card-layout.anp-mini-tab-toggle .mod-vertical .workspace-tab-header.is-active,
-.anp-colorful-frame.anp-card-layout:not(.anp-card-layout-filebrowser) .workspace-leaf-content[data-type="file-explorer"] {
+.anp-colorful-frame.anp-card-layout.anp-mini-tab-toggle .mod-vertical .workspace-tab-header.is-active {
     --tab-text-color: var(--background-secondary-alt);
     //--tab-text-color-active: var(--background-secondary-alt);
     --tab-text-color-focused: var(--background-secondary-alt);
@@ -298,7 +334,7 @@ body.anp-colorful-frame.anp-card-layout .workspace,
     --icon-color-focused: var(--background-secondary-alt);
 }
 
-.anp-colorful-frame.anp-card-layout:not(.anp-card-layout-filebrowser) {
+.anp-colorful-frame.anp-card-layout {
 
     &.anp-colorful-frame-icon-toggle-light.theme-light,
     &.anp-colorful-frame-icon-toggle-dark.theme-dark {
@@ -429,8 +465,11 @@ body.anp-colorful-frame.anp-card-layout .workspace,
 }
 
 .anp-colorful-frame {
-    --titlebar-background: var(--anp-colorful-frame-color, var(--color-accent));
-    --titlebar-background-focused: var(--anp-colorful-frame-color, var(--color-accent));
+    // --anp-colorful-frame-color holds an "r, g, b" triplet, so it only works inside
+    // rgb()/rgba(); using it bare produced an invalid colour whenever a custom frame
+    // colour was set.
+    --titlebar-background: rgba(var(--anp-colorful-frame-color, var(--ctp-accent)), var(--anp-colorful-frame-opacity, 1));
+    --titlebar-background-focused: rgba(var(--anp-colorful-frame-color, var(--ctp-accent)), var(--anp-colorful-frame-opacity, 1));
     --titlebar-text-color: var(--background-primary);
     --titlebar-text-color-focused: var(--background-secondary-alt);
 }

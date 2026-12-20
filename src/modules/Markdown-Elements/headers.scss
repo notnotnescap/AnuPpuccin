@@ -2,8 +2,19 @@
 
 // Fix fold indicators of headings in edit mode when using em font sizes (match reading mode)
 .markdown-source-view.mod-cm6 .cm-fold-indicator .collapse-indicator {
-    margin-left: -22px;
     padding: 0px 6px;
+}
+
+// Keep the LTR offset out of RTL: there the indicator starts on the right edge of the line, so
+// a negative `margin-left` dragged it over the heading text. Obsidian's own RTL rule uses the
+// mirrored value, so mirror it here too (with the specificity to outrank the generic rule above).
+.markdown-source-view.mod-cm6:not(.is-rtl) .cm-fold-indicator .collapse-indicator {
+    margin-left: -22px;
+}
+
+.markdown-source-view.mod-cm6.is-rtl .cm-fold-indicator .collapse-indicator {
+    margin-left: 0;
+    margin-right: -22px;
 }
 
 // Custom header font
@@ -70,4 +81,22 @@ $accents: "rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach",
     --h4-font: var(--anp-editor-font);
     --h5-font: var(--anp-editor-font);
     --h6-font: var(--anp-editor-font);
+}
+
+// Heading font style (italic/normal) and variant (small caps/full caps/normal).
+// The values come from the Typography :: Headings Style Settings options
+// (--h1-style, --h1-variant, ...). Applied explicitly here so the feature
+// works even though older Obsidian builds only read the font/size/weight vars.
+// The variant value is fed to both `font-variant` and `text-transform` on
+// purpose: `small-caps` is only valid in the former and `uppercase` (full
+// caps) only in the latter; the invalid half of the pair is ignored by the
+// CSS engine, so every option lands on the right property.
+@for $i from 1 through 6 {
+    .markdown-rendered h#{$i},
+    .HyperMD-header-#{$i},
+    .cm-header-#{$i} {
+        font-style: var(--h#{$i}-style);
+        font-variant: var(--h#{$i}-variant);
+        text-transform: var(--h#{$i}-variant);
+    }
 }

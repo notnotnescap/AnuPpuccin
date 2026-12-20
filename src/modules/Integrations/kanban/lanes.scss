@@ -20,6 +20,16 @@
     padding-right: 8px;
 }
 
+.kanban-plugin__lane-title {
+    min-width: 0;
+}
+
+.kanban-plugin__lane-title-text,
+.kanban-plugin__lane-title p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .kanban-plugin__lane-title p {
     font-weight: 500;
     white-space: nowrap;
@@ -36,6 +46,12 @@
     min-width: 20px;
     padding: 0 6px;
     text-align: center;
+}
+
+// The counter keeps its padding on the text's own axis, so the digits do not touch the
+// pill's ends once Kanban lays the lane header out vertically (collapsed lanes).
+.kanban-plugin__lane-wrapper.collapse-horizontal .kanban-plugin__lane-title-count {
+    padding-inline: 6px;
 }
 
 .kanban-plugin__lane-setting-wrapper>div:last-child {
@@ -90,7 +106,7 @@
         width: auto;
 
         &:not(:only-child) {
-            border-width: 0 !important;
+            border-width: 0;
         }
     }
 

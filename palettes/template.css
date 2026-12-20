@@ -1,0 +1,85 @@
+/* ===============================================================
+   AnuPpuccin — Custom Palette Template
+   ===============================================================
+   Define your own color scheme as a standalone CSS snippet.
+
+   How to use:
+   1. Copy this file into your vault's snippet folder
+      (<vault>/.obsidian/snippets/) and enable it under
+      Settings → Appearance → CSS snippets.
+   2. Select "Custom Snippet" under
+      Style Settings → Colors → Dark Theme / Light Theme.
+
+   Notes:
+   - Colors are comma-separated r, g, b triplets (no rgb() wrapper).
+   - Keep BOTH selectors: the second one makes Style Settings'
+     themed color pickers show your palette.
+   - Delete the light or dark block if your palette only targets
+     one mode.
+   - If you install several palettes, only enable one snippet at a
+     time — they all target the same `ctp-custom` class.
+   - Your palette survives theme updates and is overridden only by
+     explicit Style Settings color overrides (--ctp-custom-*).
+   =============================================================== */
+
+/* Dark mode palette (replace the example Catppuccin Mocha values) */
+.theme-dark.ctp-custom,
+.ctp-custom .themed-color-wrapper > .theme-dark {
+  --ctp-ext-rosewater: 245, 224, 220;
+  --ctp-ext-flamingo: 242, 205, 205;
+  --ctp-ext-pink: 245, 194, 231;
+  --ctp-ext-mauve: 203, 166, 247;
+  --ctp-ext-red: 243, 139, 168;
+  --ctp-ext-maroon: 235, 160, 172;
+  --ctp-ext-peach: 250, 179, 135;
+  --ctp-ext-yellow: 249, 226, 175;
+  --ctp-ext-green: 166, 227, 161;
+  --ctp-ext-teal: 148, 226, 213;
+  --ctp-ext-sky: 137, 220, 235;
+  --ctp-ext-sapphire: 116, 199, 236;
+  --ctp-ext-blue: 135, 176, 249;
+  --ctp-ext-lavender: 180, 190, 254;
+  --ctp-ext-text: 198, 208, 245;
+  --ctp-ext-subtext1: 179, 188, 223;
+  --ctp-ext-subtext0: 161, 168, 201;
+  --ctp-ext-overlay2: 142, 149, 179;
+  --ctp-ext-overlay1: 123, 129, 157;
+  --ctp-ext-overlay0: 105, 109, 134;
+  --ctp-ext-surface2: 86, 89, 112;
+  --ctp-ext-surface1: 67, 70, 90;
+  --ctp-ext-surface0: 49, 50, 68;
+  --ctp-ext-base: 30, 30, 46;
+  --ctp-ext-mantle: 24, 24, 37;
+  --ctp-ext-crust: 17, 17, 27;
+}
+
+/* Light mode palette (replace the example Catppuccin Latte values) */
+.theme-light.ctp-custom,
+.ctp-custom .themed-color-wrapper > .theme-light {
+  --ctp-ext-rosewater: 222, 149, 132;
+  --ctp-ext-flamingo: 221, 120, 120;
+  --ctp-ext-pink: 236, 131, 208;
+  --ctp-ext-mauve: 136, 57, 239;
+  --ctp-ext-red: 210, 15, 57;
+  --ctp-ext-maroon: 230, 69, 83;
+  --ctp-ext-peach: 254, 100, 11;
+  --ctp-ext-yellow: 228, 147, 32;
+  --ctp-ext-green: 64, 160, 43;
+  --ctp-ext-teal: 23, 146, 153;
+  --ctp-ext-sky: 4, 165, 229;
+  --ctp-ext-sapphire: 32, 159, 181;
+  --ctp-ext-blue: 42, 110, 245;
+  --ctp-ext-lavender: 114, 135, 253;
+  --ctp-ext-text: 76, 79, 105;
+  --ctp-ext-subtext1: 92, 95, 119;
+  --ctp-ext-subtext0: 108, 111, 133;
+  --ctp-ext-overlay2: 124, 127, 147;
+  --ctp-ext-overlay1: 140, 143, 161;
+  --ctp-ext-overlay0: 156, 160, 176;
+  --ctp-ext-surface2: 172, 176, 190;
+  --ctp-ext-surface1: 188, 192, 204;
+  --ctp-ext-surface0: 204, 208, 218;
+  --ctp-ext-base: 239, 241, 245;
+  --ctp-ext-mantle: 230, 233, 239;
+  --ctp-ext-crust: 220, 224, 232;
+}

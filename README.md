@@ -1,98 +1,65 @@
-<h1 align="center">AnuPpuccin</h1>
-<h3 align="center">Personal theme for <a href="https://obsidian.md">Obsidian</a> :3</h3><br>
+# AnuPpuccin
+## A clean, minimal, highly-customizable [Obsidian](https://obsidian.md) theme with 25+ colorschemes
 
-<p align="center"> <img src="assets/gh-preview.webp"> </p>
+<p align="center"> <img src="assets/gh-preview.webp" alt="Preview"> </p>
 
-<br>
-<h3 align="center">Voted <b>Best Theme</b> in <a href="https://forum.obsidian.md/t/gems-of-the-year-2022-winners/54903">Gems of the Year 2022</a> awards 🎉
-</h3>
+## Table of Contents
 
-<h2 align="center">Notice</h2>
-<p align="center">AnuPpuccin is currently on hiatus!<br>I have been busy with endsems and projects, thus I haven't been able to dedicate time to fix bugs and issues and I'm really sorry for that 😅. Thank you for your understanding!</p>
+- [Features](#features)
+- [Installation](#installation)
+- [Colorschemes](#colorschemes)
+- [Custom palettes](#custom-palettes)
+- [Previews](#previews)
+- [Integrations](#integrations)
+- [Recommended Fonts](#recommended-fonts)
+- [Contributions](#contributions)
+- [License](#license)
 
-## Preface
+AnuPpuccin is a theme for Obsidian designed to be minimalistic, clean and easy on the eyes.
 
-Please do note that I've made this theme for myself, and it may not fit your use cases. However, I've made most of the configuration completely optional so that the experience remains as close to vanilla if you choose to do so. Most of the in-application variables are recolored so that your custom snippets can be used easily with the theme.
-This theme makes heavy use of the <a href="https://github.com/mgmeyers/obsidian-style-settings">style settings</a> plugin, which controls most of the features in the theme. The theme is perfectly usable even without style settings, but it's only a fraction of what it actually is with the plugin.
-<br><br>
-I will respond to feature/code removal only if there is substantial evidence of it being a direct copy of the original code and not just a simple imitation. (Please keep this point in mind before accusing me of being a low-effort theme developer.)
+# Features
 
-### If you like my theme:
+AnuPpuccin aims to provide a close-to-vanilla Obsidian experience with the Catppuccin colorscheme out of the box, which you can then customize to your liking. Everything below can be toggled on and off using the [Style Settings](https://github.com/community-archive/obsidian-style-settings) plugin.
 
-I've made this theme primarily for my own purposes and it's completely free, but if you do like it enough to consider throwing a few coins in my hat, here's a link.<br>
-<a href="https://www.buymeacoffee.com/anubisnekhet" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
-
-## License
-
-AnuPpuccin is licensed under the GPL-3.0 license which allows you to modify the code freely, however the Copyright and license notices must be preserved in your CSS. If you redistribute a part of my code, please credit my theme in your CSS file, and specify which code you are using. **Please keep my <a href="https://www.buymeacoffee.com/anubisnekhet">Buy Me a Coffee link</a> in your README if you do so.**
-
-<details>
-<summary><h2>Installation</h2></summary>
-<h3>Normal Installation</h3>
-Go to your theme folder (<code>.obsidian/themes</code>) and run:<br><br>
-<pre><code>git clone https://github.com/AnubisNekhet/AnuPpuccin.git</code></pre>
-<h3>Updating</h3>
-Go to your AnuPuccin folder (<code>.obsidian/themes/Anuppuccin</code>) and run:<br><br>
-<pre><code>git pull</code></pre>
-<h3>Building</h3>
-Clone the github repo and run <code>sass src/base.scss theme.css</code> in the root folder.
-</details>
-
-## Community Contributions
-
-AnuPpuccin has a [Discussions](https://github.com/AnubisNekhet/AnuPpuccin/discussions/categories/snippets) page dedicated to snippets that add a personal touch to your obsidian setup. If you want to share your customizations, feel free to do so!
-
-## Features
-
-### Custom palette
+## Colorschemes
 
 <p align="center"> <img src="assets/gh-colorscheme-preview.webp"> </p>
-The theme supports various palettes (5 in the base theme and even more if you use the <a href="https://github.com/AnubisNekhet/AnuPpuccin/blob/main/snippets/extended-colorschemes.css">extended colorschemes</a> snippet) which include many popular colorschemes such as Catppuccin and Dracula. These are heavily integrated into the theme as they are directly used to stylize various UI elements.
 
-### Layouts
+AnuPpuccin ships with 25+ colorschemes, including [Catppuccin](https://catppuccin.com/), Atom, Dracula, Nord, Rosé Pine and more. See the [colorschemes table](#colorschemes-1) for the full list with light/dark mode support.
 
-Anuppuccin currently supports 2 layout variants.
+## Layouts
+
+AnuPpuccin currently supports 3 layout variants: Default, Borders and Cards.
 
 <p align="center"> <img src="assets/gh-layout-preview.webp"> </p>
 
-### Rainbow folders
-
-The theme comes with a toggleable rainbow folder snippet which color-codes your folders as per their order in the filesystem.<br>
-It's great if you need to easily distinguish between folders or if you want to make your vault look a bit prettier (Both in my case :P)<br>
+## Rainbow folders
 
 <p align="center"> <img src="assets/gh-rainbow-preview.webp"> </p>
 
-#### Full rainbow theme
+Add a splash of color to your vault with the rainbow folders setting.
 
-This snippet makes the rainbow theme apply to the first layer of the root directory, aka only direct children.<br>
-You can choose if it applies to root files as well and customise the indentation border color.<br>
-
-#### Simple rainbow theme
-
-This snippet makes the rainbow theme apply to every folder in your filesystem, and the order is determined by the children's place in the parent folder.<br>
-You can toggle if the recolor applies to the title, the collapse border, the collapse icon and you can append a small icon to the folder title as well.<br>
-
-### Alternate tabs
+## Alternate tabs
 
 <p align="center"> <img src="assets/gh-preview-tabs.webp"> </p>
 
-### Customisable Decorations
+Customize your tabs style with the alternate tabs setting.
+
+## Customisable Decorations
 
 <p align="center"> <img src="assets/gh-decorations-preview.webp"> </p>
+
 Bold and italic colors can be toggled on and off and can be customised according to the palette as well.
 
-### Callouts
+## Callouts
 
 <p align="center"> <img src="assets/gh-callout-preview.webp"> </p>
-The theme comes with many custom callout styles (which can be toggled so they won't interfere with your own callout snippet).<br>
-The snippet also includes support for using the colors of your selected palette which means that the callouts don't ever look out of place :)<br>
-If you use the admonition plugin/have custom callout colors, they won't be affected by the recolor as it only targets vanilla callouts. However, you can make them use AnuPpuccin's palette to support dynamic per-palette theming.<br>
 
-### Custom checkboxes & Speech bubbles
+## Custom checkboxes & Speech bubbles
 
-<p align="center"> <img src="assets/gh-checkbox-preview.webp" width="50%"> </p>
-Anuppuccin's custom checkboxes try to mimic the original checkbox design as much as possible, while still being optional incase you want to use your own checkbox snippet.
-Speech bubbles have been provided which are useful for language learners and RPG vault users alike.<br>Custom checkboxes have been designed to match those provided by the <a href="https://github.com/ceciliamay/obsidianmd-theme-primary">Primary</a> theme for ease of migration and consistency.
+<p align="center"> <img src="assets/gh-checkbox-preview.webp"> </p>
+
+When enabled, checkboxes can have more states than just checked and unchecked. The speech bubble states (`- [0]` – `- [9]`) render your checkbox as a colored speech bubble. The following table shows the available states and their syntax:
 
 | Syntax  | Description     |
 | ------- | --------------- |
@@ -130,12 +97,13 @@ Speech bubbles have been provided which are useful for language learners and RPG
 | `- [8]` | Speech bubble 8 |
 | `- [9]` | Speech bubble 9 |
 
-### Colorful Frames
+## Colorful Frame
 
 <p align="center"> <img src="assets/gh-colorful-frames-preview.webp"> </p>
-Adapted from Kepano's <a href="https://github.com/kepano/obsidian-minimal">Minimal</a> theme, colorful frames add some pop to your vault by displaying your accent color on the top-most bar.
 
-### Simplified markdown embeds
+Originally adapted from Kepano's [Minimal](https://github.com/kepano/obsidian-minimal) theme, "colorful frame" adds some pop to your vault by displaying your accent color around the edges of the editor and preview panes. The accent color can be changed in the style settings.
+
+## Simplified markdown embeds
 
 Markdown embeds have an alternate styling with an animated variant which can be toggled globally using style settings or individually using alt names for embeds, for example: `![[embed|alt-name]]`
 
@@ -143,31 +111,125 @@ Markdown embeds have an alternate styling with an animated variant which can be 
 | ----------- | -------- |
 | Seamless    | seamless |
 
-## Colorschemes used
+## Custom CSS Classes
 
-**Note**: Colorschemes that aren't in the base theme can be used through the [extended colorschemes](https://github.com/AnubisNekhet/AnuPpuccin/blob/main/snippets/extended-colorschemes.css) snippet. <br> **Important**: Some colorschemes have been been modified to fit the Catppuccin color value style, which means there will be some changes made to make the theme feel more natural.
+Inserting these css classes into your note frontmatter will style your notes individually.
 
-| Theme                                                     | Light Mode | Dark Mode | Extra Notes                                                                                                                 |
-| --------------------------------------------------------- | ---------- | --------- | --------------------------------------------------------------------------------------------------------------------------- |
-| [Atom](https://github.com/kognise/obsidian-atom)          | Yes        | Yes       | Accent value is hardcoded into the theme.                                                                                   |
-| [Catppuccin](https://github.com/catppuccin/catppuccin)    | Yes        | Yes       | There are 4 variants of the dark theme, namely: Frappe, Macchiato, Mocha and Mocha Old.<br>The light theme is called Latte. |
-| Coffee                                                    | No         | Yes       | Custom colorscheme                                                                                                          |
-| [Biscuit](https://github.com/Biscuit-Colorscheme/biscuit) | Yes        | Yes       | -                                                                                                                           |
-| [Everforest](https://github.com/sainnhe/everforest)       | Yes        | Yes       | -                                                                                                                           |
-| [Dracula](https://github.com/dracula/dracula-theme)       | No         | Yes       | -                                                                                                                           |
-| [Gruvbox](https://github.com/morhetz/gruvbox)             | Yes        | Yes       | -                                                                                                                           |
-| [Nord](https://github.com/arcticicestudio/nord)           | Yes        | Yes       | A custom darker variant of the dark theme is included as well. <br> Accent value is hardcoded into the theme.               |
-| Notion                                                    | Yes        | Yes       | -                                                                                                                           |
-| [Kanagawa](https://github.com/rebelot/kanagawa.nvim)      | No         | Yes       | -                                                                                                                           |
-| [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) | Yes        | Yes       | The second variant of the dark theme, namely Rosé Pine dawn hasn't been implemented yet.                                    |
-| [Rosebox](https://github.com/KraXen72/rosebox)            | No         | Yes       | Accent value is hardcoded into the theme.                                                                                   |
-| [Royal Velvet](https://github.com/caro401/royal-velvet)   | No         | Yes       | -                                                                                                                           |
-| Sandy Beaches                                             | Yes        | No        | Provided by [melnhh](https://github.com/melnhh)                                                                             |
-| [Solarized](https://github.com/altercation/solarized)     | Yes        | Yes       | -                                                                                                                           |
-| [thorns](https://codeberg.org/rini/thorns)                | No         | Yes       | -                                                                                                                           |
+| CSS Class                   | Function                                                      |
+| --------------------------- | ------------------------------------------------------------- |
+| `heading-normal-toggle`     | Disables color in headings                                    |
+| `decorations-normal-toggle` | Disables color in text decorations like **bold** and _italic_ |
+| `hide-metadata`             | Hides metadata                                                |
+
+
+# Installation
+## Normal installation
+1. Open Obsidian and go to Settings → Appearance → Themes → Manage.
+2. Search for AnuPpuccin and click Install.
+
+Recommended: Install the [Style Settings](https://github.com/community-archive/obsidian-style-settings) plugin to customize the theme.
+1. Open Obsidian and go to Settings → Community plugins → Browse.
+2. Search for Style Settings and click Install, then enable the plugin.
+3. Under community plugins, click Style Settings → Open Style Settings and customize the theme to your liking.
+
+## Github repo clone
+You can also install AnuPpuccin by cloning the github repo directly into your theme folder. This is recommended if you want to contribute to the theme or if you want to use the latest development version of the theme.
+Go to your theme folder (`.obsidian/themes`) and run:
+```sh
+git clone git@github.com:AnuPpuccin/AnuPpuccin.git
+```
+The theme folder must be named `AnuPpuccin` (matching `manifest.json`) for Obsidian to pick it up.
+
+To compile the theme from source, you will need to have [Sass](https://sass-lang.com/install) installed. Then run `sass src/base.scss theme.css`, or simply `make` in the root folder, to regenerate `theme.css`.
+
+## Colorschemes 
+
+The theme supports the colorschemes listed below.
+
+| Theme | Light Mode | Dark Mode | Extra Notes |
+| --- | --- | --- | --- |
+| AMOLED Dark | No | Yes | Custom colorscheme |
+| [Atom](https://github.com/kognise/obsidian-atom) | Yes | Yes | Accent value is hardcoded into the theme. |
+| [Biscuit](https://github.com/Biscuit-Colorscheme/biscuit) | Yes | Yes | - |
+| [Catppuccin](https://github.com/catppuccin/catppuccin) | Yes | Yes | There are 4 variants of the dark theme, namely: Frappe, Macchiato, Mocha and Mocha Old.<br>The light theme is called Latte. |
+| Coffee | No | Yes | Custom colorscheme |
+| Dark (Generic) | No | Yes | Custom colorscheme |
+| [Dracula](https://github.com/dracula/dracula-theme) | No | Yes | - |
+| [Everforest](https://github.com/sainnhe/everforest) | Yes | Yes | - |
+| [Flexoki](https://github.com/kepano/flexoki) | No | Yes | - |
+| [Gruvbox](https://github.com/morhetz/gruvbox) | Yes | Yes | - |
+| [Kanagawa](https://github.com/rebelot/kanagawa.nvim) | No | Yes | - |
+| Luminescence | Yes | No | Custom colorscheme |
+| Material Gruvbox | No | Yes | Custom colorscheme |
+| Material Mint | Yes | Yes | Custom colorscheme |
+| [Nord](https://github.com/arcticicestudio/nord) | Yes | Yes | A custom darker variant of the dark theme is included as well.<br>Accent value is hardcoded into the theme. |
+| Notion | Yes | Yes | - |
+| [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) | Yes | Yes | - |
+| [Rosebox](https://github.com/KraXen72/rosebox) | No | Yes | Accent value is hardcoded into the theme. |
+| [Royal Velvet](https://github.com/caro401/royal-velvet) | No | Yes | - |
+| Sandy Beaches | Yes | No | Provided by [melnhh](https://github.com/melnhh) |
+| [Solarized](https://github.com/altercation/solarized) | Yes | Yes | - |
+| [thorns](https://codeberg.org/rini/thorns) | No | Yes | - |
+| [Tokyo Night](https://github.com/folke/tokyonight.nvim) | No | Yes | - |
+
+## Custom palettes
+
+You can define your own color scheme as a standalone CSS snippet, with no theme editing required and a palette that survives theme updates.
+
+### Using the Custom Snippet slot (recommended)
+
+The theme ships with a single reserved slot, shown as **Custom Snippet** in the Style Settings dropdown (class `ctp-custom`). Install a palette snippet, select **Custom Snippet** from **Style Settings → Colors → Dark Theme / Light Theme**, and enable the snippet under Settings → Appearance → CSS snippets.
+
+Start from the [palette template](palettes/template.css). A dark palette looks like this:
+
+```css
+.theme-dark.ctp-custom,
+.ctp-custom .themed-color-wrapper > .theme-dark {
+  --ctp-ext-rosewater: 245, 224, 220;
+  --ctp-ext-flamingo: 242, 205, 205;
+  /* ... all 26 colors ... */
+}
+```
+
+Notes:
+- Colors are comma-separated `r, g, b` triplets (no `rgb()` wrapper).
+- Keep **both** selectors — the second one makes Style Settings' themed color pickers show your palette.
+- Use `.theme-light.ctp-custom` instead (or in addition) for a light palette.
+- If you install several palettes, only enable one snippet at a time — they all target the same `ctp-custom` class.
+- If **Custom Snippet** is selected but no snippet defines it, the theme falls back to the default palette.
+
+### Self-contained palettes
+
+Alternatively, a palette can carry its own Style Settings toggle, so it works without the slots:
+
+```css
+/* @settings
+name: My Palette
+id: my-palette-settings
+settings:
+-
+    id: my-palette-toggle
+    title: Enable My Palette
+    type: class-toggle
+    default: false
+*/
+
+.theme-dark.ctp-my-palette,
+.ctp-my-palette .themed-color-wrapper > .theme-dark {
+  --ctp-ext-rosewater: 245, 224, 220;
+  /* ... all 26 colors ... */
+}
+```
+
+Enable the toggle from Style Settings. Palettes enabled this way override the dropdown selection, and if several are enabled at once the last one loaded wins.
+
+### Precedence
+
+Style Settings color overrides (`--ctp-custom-*`) take precedence over palette colors (`--ctp-ext-*`), which take precedence over the theme's defaults.
 
 <details>
-<summary><h3>Previews</h3></summary>
+<summary><h2>Previews</h2></summary>
+
 <details>
 <summary><h4>Atom</h4></summary>
 <img src="assets/colorschemes/atom-light.webp"/>
@@ -207,6 +269,10 @@ Markdown embeds have an alternate styling with an animated variant which can be 
 <img src="assets/colorschemes/everforest-dark.webp"/>
 </details>
 <details>
+<summary><h4>Flexoki</h4></summary>
+<img src="assets/colorschemes/flexoki-dark.webp"/>
+</details>
+<details>
 <summary><h4>Dracula</h4></summary>
 <img src="assets/colorschemes/dracula-dark.webp"/>
 </details>
@@ -218,7 +284,7 @@ Markdown embeds have an alternate styling with an animated variant which can be 
 <details>
 <summary><h4>Nord</h4></summary>
 <h4 align="center">Nord Light</h4>
-<img src="assets/colorschemes/nord-light-original.webp"/>
+<img src="assets/colorschemes/nord-light.webp"/>
 <h4 align="center">Nord Dark</h4>
 <img src="assets/colorschemes/nord-dark.webp"/>
 <h4 align="center">Nord Darker (Custom Palette)</h4>
@@ -232,6 +298,21 @@ Markdown embeds have an alternate styling with an animated variant which can be 
 <details>
 <summary><h4>Kanagawa</h4></summary>
 <img src="assets/colorschemes/kanagawa-dark.webp"/>
+</details>
+<details>
+<summary><h4>Luminescence</h4></summary>
+<img src="assets/colorschemes/luminescence-light.webp"/>
+</details>
+<details>
+<summary><h4>Material Gruvbox</h4></summary>
+<img src="assets/colorschemes/material-gruvbox-dark.webp"/>
+</details>
+<details>
+<summary><h4>Material Mint</h4></summary>
+<h4 align="center">Light</h4>
+<img src="assets/colorschemes/material-mint-light.webp"/>
+<h4 align="center">Dark</h4>
+<img src="assets/colorschemes/material-mint-dark.webp"/>
 </details>
 <details>
 <summary><h4>Rosebox</h4></summary>
@@ -257,50 +338,40 @@ Markdown embeds have an alternate styling with an animated variant which can be 
 <img src="assets/colorschemes/solarized-light.webp"/>
 <img src="assets/colorschemes/solarized-dark.webp"/>
 </details>
+<details>
+<summary><h4>thorns</h4></summary>
+<img src="assets/colorschemes/thorns-dark.webp"/>
+</details>
+<details>
+<summary><h4>Tokyo Night</h4></summary>
+<img src="assets/colorschemes/tokyo-night-dark.webp"/>
+</details>
 </details>
 
-Note: Themes are toggled via style settings, the default themes are **Latte** for light mode and **Mocha** for dark mode.
-
-### Custom CSS Classes
-
-Inserting these css classes into your note frontmatter will style your notes individually.
-
-| CSS Class                   | Function                                                      |
-| --------------------------- | ------------------------------------------------------------- |
-| `heading-normal-toggle`     | Disables color in headings                                    |
-| `decorations-normal-toggle` | Disables color in text decorations like **bold** and _italic_ |
-| `hide-metadata`             | Hides metadata                                                |
-| `metadata-button`           | Enables custom metadata button                                |
-
-### Integrations
+# Integrations
 
 - Excalidraw
 - Kanban
 - Style Settings
 
-#### Minimal Features
+## Minimal Features
 
-AnuPpuccin does not come with any code provided by [Minimal](https://github.com/kepano/obsidian-minimal), however it does contain styling and style settings support for certain features that can be compiled via CSS. You can buy Kepano a coffee here:
-<a href="https://www.buymeacoffee.com/kepano" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+AnuPpuccin includes Minimal's [Cards](https://github.com/kepano/obsidian-minimal/blob/master/src/scss/features/cards.scss) snippet, used under its MIT license with full style settings support. You can support Kepano [here](https://www.buymeacoffee.com/kepano).
 
-### Recommended Fonts
+# Recommended Fonts
 
 - **Interface**: [Overpass](https://fonts.google.com/specimen/Overpass)
 - **Text**: [Rubik](https://fonts.google.com/specimen/Rubik)
 - **Headings**: [Noto Serif](https://fonts.google.com/noto/specimen/Noto+Serif)
 
-### Special thanks to:
 
-- [Paul Ryley](https://github.com/pryley) for countless contributions to the theme and amazing sense of design in general.
-- [Chuck Harmston](https://github.com/chuckharmston) for his amazing alternate tabs snippet.
-- [melnhh](https://github.com/melnhh) and Lunairee for their amazing colorschemes.
-- [EdualcLaiv](https://github.com/EdualcLaiv) for porting Royal Velvet to AnuPpuccin.
-- [xotea](https://github.com/xotea) for theming framework tweaks.
-- [raisabelatrix](https://github.com/raisabelatrix) for [rainbow tags](https://gist.github.com/raisabelatrix/eb383f7e19b59f951430c2f3c6ed80b0) variables.
+# Contributions
 
-## Credits and Acknowledgements
+AnuPpuccin is maintained by [Edvard](https://github.com/notnotnescap) and [Anubis](https://github.com/AnubisNekhet). If you want to contribute to AnuPpuccin, please submit a pull request or open an issue on this repository.
 
-- [@kepano's](https://github.com/kepano) [Minimal](https://github.com/kepano/obsidian-minimal) for the inspiration for [colorful frames](https://github.com/AnubisNekhet/AnuPpuccin/blob/main/src/modules/Features/colorful-frame.scss) and partial inspiration for style settings menus design, as well as style settings for the Minimal Cards snippet
-- [@ceciliamay's](https://github.com/ceciliamay) [Primary](https://github.com/ceciliamay/obsidianmd-theme-primary) for inspiration for [custom checkboxes](https://github.com/AnubisNekhet/AnuPpuccin/blob/main/src/modules/Features/custom-checkboxes.scss) and [floating vault title](https://github.com/AnubisNekhet/AnuPpuccin/blob/main/src/modules/Features/floating-title.scss)
-- [@SlRvb](https://github.com/SlRvb) for [ITS](https://github.com/SlRvb/Obsidian--ITS-Theme) frontmatter styling inspiration.
-- [@Akifyss](https://github.com/Akifyss) for their [border theme](https://github.com/Akifyss/obsidian-border) layout design.
+## If you like this theme
+You can support the theme on [Ko-Fi](https://ko-fi.com/erd) or [Buy Me a Coffee](https://www.buymeacoffee.com/anubisnekhet).
+
+# License
+
+AnuPpuccin is licensed under the GPL-3.0 license which allows you to modify the code freely, however the Copyright and license notices must be preserved in your CSS. If you redistribute a part of the code, please credit the theme in your CSS file.

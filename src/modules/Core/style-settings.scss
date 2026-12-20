@@ -14,38 +14,138 @@ settings:
     collapsed: true
 -
     id: anuppuccin-theme-light
-    title: Light Theme Flavor
+    title: Light Theme
     description: Select your preferred light mode flavor
     type: class-select
     allowEmpty: false
     default: ctp-latte
     options:
     -
-        label: Latte
+        label: Catppuccin Latte
         value: ctp-latte
     -
         label: Rosé Pine
         value: ctp-rosepine-light
+    -
+        label: Atom
+        value: ctp-atom-light
+    -
+        label: Everforest
+        value: ctp-everforest-light
+    -
+        label: Gruvbox
+        value: ctp-gruvbox-light
+    -
+        label: Material Mint
+        value: ctp-material-mint-light
+    -
+        label: Luminescence
+        value: ctp-luminescence-light
+    -
+        label: Nord
+        value: ctp-nord-light
+    -
+        label: Notion
+        value: ctp-notion-light
+    -
+        label: Sandy Beaches
+        value: ctp-sandy-beaches-light
+    -
+        label: Solarized
+        value: ctp-solarized-light
+    -
+        label: Custom Snippet
+        value: ctp-custom
 -
     id: anuppuccin-theme-dark
-    title: Dark Theme Flavor
+    title: Dark Theme
     description: Select your preferred dark mode flavor
     type: class-select
     allowEmpty: false
     default: ctp-mocha
     options:
     -
-        label: Frappe
+        label: Catppuccin Frappe
         value: ctp-frappe
     -
-        label: Macchiato
+        label: Catppuccin Macchiato
         value: ctp-macchiato
     -
-        label: Mocha
+        label: Catppuccin Mocha
         value: ctp-mocha
     -
-        label: Mocha Old
+        label: Catppuccin Mocha Old
         value: ctp-mocha-old
+    -
+        label: AMOLED Dark
+        value: ctp-amoled-dark
+    -
+        label: Atom
+        value: ctp-atom-dark
+    -
+        label: Biscuit
+        value: ctp-biscuit-dark
+    -
+        label: Coffee
+        value: ctp-coffee-dark
+    -
+        label: Dark (Generic)
+        value: ctp-generic-dark
+    -
+        label: Dracula
+        value: ctp-dracula
+    -
+        label: Everforest
+        value: ctp-everforest-dark
+    -
+        label: Flexoki
+        value: ctp-flexoki-dark
+    -
+        label: Gruvbox
+        value: ctp-gruvbox-dark
+    -
+        label: Kanagawa
+        value: ctp-kanagawa-dark
+    -
+        label: Material Gruvbox
+        value: ctp-material-gruvbox-dark
+    -
+        label: Material Mint
+        value: ctp-material-mint-dark
+    -
+        label: Nord
+        value: ctp-nord-dark
+    -
+        label: Notion
+        value: ctp-notion-dark
+    -
+        label: Nord Dark (Custom palette)
+        value: ctp-nord-darker
+    -
+        label: Rosé Pine
+        value: ctp-rosepine-dark
+    -
+        label: Rosebox
+        value: ctp-rosebox
+    -
+        label: Royal Velvet
+        value: ctp-royal-velvet
+    -
+        label: Solarized
+        value: ctp-solarized-dark
+    -
+        label: Thorns
+        value: ctp-thorns
+    -
+        label: Tokyo Night
+        value: ctp-tokyo-night
+    -
+        label: Custom Snippet
+        value: ctp-custom
+-
+    id: anp-theme-ext-amoled
+    title: Toggle amoled black on all themes
+    type: class-toggle
 -
     id: anuppuccin-light-theme-accents
     title: Light Theme Accent
@@ -152,19 +252,111 @@ settings:
     description: Forces colorscheme-specific custom accents to be utilised instead of default obsidian accent
     type: class-toggle
     default: true
+
+# Colors :: Scrollbars
+
 -
-    id: anuppuccin-url-extended-colorschemes
-    title: Extended Color Schemes Snippet
-    description: "Download the snippet by clicking on [this link](https://github.com/AnubisNekhet/AnuPpuccin/blob/main/snippets/extended-colorschemes.css)."
-    type: info-text
-    markdown: true
+    id: anp-scrollbars-header
+    title: Scrollbars
+    description: Colour of the scrollbar thumb in the active theme
+    type: heading
+    level: 2
+    collapsed: true
+-
+    id: anp-scrollbar-color
+    title: Scrollbar Colour
+    description: Thumb colour. The track stays transparent. Defaults to Overlay 0.
+    type: variable-select
+    default: rgb(var(--ctp-overlay0))
+    options:
+    -
+        label: Theme Accent
+        value: rgb(var(--ctp-accent))
+    -
+        label: Rosewater
+        value: rgb(var(--ctp-rosewater))
+    -
+        label: Flamingo
+        value: rgb(var(--ctp-flamingo))
+    -
+        label: Pink
+        value: rgb(var(--ctp-pink))
+    -
+        label: Mauve
+        value: rgb(var(--ctp-mauve))
+    -
+        label: Red
+        value: rgb(var(--ctp-red))
+    -
+        label: Maroon
+        value: rgb(var(--ctp-maroon))
+    -
+        label: Peach
+        value: rgb(var(--ctp-peach))
+    -
+        label: Yellow
+        value: rgb(var(--ctp-yellow))
+    -
+        label: Green
+        value: rgb(var(--ctp-green))
+    -
+        label: Teal
+        value: rgb(var(--ctp-teal))
+    -
+        label: Sky
+        value: rgb(var(--ctp-sky))
+    -
+        label: Sapphire
+        value: rgb(var(--ctp-sapphire))
+    -
+        label: Blue
+        value: rgb(var(--ctp-blue))
+    -
+        label: Lavender
+        value: rgb(var(--ctp-lavender))
+    -
+        label: Text
+        value: rgb(var(--ctp-text))
+    -
+        label: Subtext 1
+        value: rgb(var(--ctp-subtext1))
+    -
+        label: Subtext 0
+        value: rgb(var(--ctp-subtext0))
+    -
+        label: Overlay 2
+        value: rgb(var(--ctp-overlay2))
+    -
+        label: Overlay 1
+        value: rgb(var(--ctp-overlay1))
+    -
+        label: Overlay 0
+        value: rgb(var(--ctp-overlay0))
+    -
+        label: Surface 2
+        value: rgb(var(--ctp-surface2))
+    -
+        label: Surface 1
+        value: rgb(var(--ctp-surface1))
+    -
+        label: Surface 0
+        value: rgb(var(--ctp-surface0))
+    -
+        label: Base
+        value: rgb(var(--ctp-base))
+    -
+        label: Mantle
+        value: rgb(var(--ctp-mantle))
+    -
+        label: Crust
+        value: rgb(var(--ctp-crust))
 
 # Colors :: Color Overrides
 
 -
     id: anp-color-overrides-header
     title: Color Overrides
-    description: 
+    description:
     type: heading
     level: 2
     collapsed: true
@@ -488,6 +680,7 @@ settings:
 -
     id: anp-codeblock-numbers
     title: Enable Codeblock Numbering
+    description: Each codeblock starts at 1. Numbers are exact while a block is in view; scrolled deeper into a long block they count the rendered lines, not the true line index
     type: class-toggle
 -
     id: anp-codeblock-wrap-edit
@@ -993,7 +1186,7 @@ settings:
 -
     id: anp-plugin-kanban
     title: Kanban
-    description: 
+    description:
     type: heading
     level: 2
     collapsed: true
@@ -1003,7 +1196,7 @@ settings:
 -
     id: anp-plugin-card-settings
     title: Card Settings
-    description: 
+    description:
     type: heading
     level: 3
     collapsed: true
@@ -1051,7 +1244,7 @@ settings:
 -
     id: anp-plugin-lane-settings
     title: Lane Settings
-    description: 
+    description:
     type: heading
     level: 3
     collapsed: true
@@ -1096,34 +1289,49 @@ settings:
 -
     id: anp-plugin-kanban-search-settings
     title: Search Settings
-    description: 
+    description:
     type: heading
     level: 3
     collapsed: true
 -
     id: anp-kanban-search-full
     title: Enable Full Width Search Bar
-    description: 
+    description:
     type: class-toggle
 -
     id: anp-kanban-collapse-lanes
     title: Collapse Lanes With No Search Results
-    description: 
+    description:
     type: class-toggle
 -
     id: anp-kanban-hide-cards
     title: Hide Cards That Don't Contain the Search Query
-    description: 
+    description:
     type: class-toggle
 -
     id: anp-kanban-hide-mark
     title: Hide Search Result Highlight in Cards
-    description: 
+    description:
     type: class-toggle
 -
     id: anp-kanban-uncollapse-lanes
     title: Uncollapse Lanes and Unhide Cards When Sorting
-    description: 
+    description:
+    type: class-toggle
+
+# Integrations :: Kanban :: Notion Style
+
+-
+    id: anp-plugin-kanban-notion-settings
+    title: Notion Style
+    description: Alternative Notion-inspired kanban styling
+    type: heading
+    level: 3
+    collapsed: true
+-
+    id: anp-kanban-notion
+    title: Enable Notion Style
+    description: Replaces the default kanban styling with a Notion-inspired look
     type: class-toggle
 
 # Integrations :: MAKE.md
@@ -1131,7 +1339,7 @@ settings:
 -
     id: anp-plugin-makemd
     title: MAKE.md
-    description: 
+    description:
     type: heading
     level: 2
     collapsed: true
@@ -1160,13 +1368,7 @@ settings:
 -
     id: anp-snippet-minimal-cards-disc
     title: Usage
-    description: "Minimal Cards is a feature of [Minimal](https://github.com/kepano/obsidian-minimal). AnuPpuccin does not come compiled with the snippet, however you can use a compiled version with this theme."
-    type: info-text
-    markdown: true
--
-    id: anuppuccin-url-minimal-cards-snippet
-    title: Minimal Cards Snippet
-    description: "Download the snippet from [kepano](https://github.com/kepano/)'s github via [this link](https://github.com/kepano/obsidian-minimal/blob/master/src/scss/features/cards.scss)."
+    description: "Minimal Cards is a feature of [Minimal](https://github.com/kepano/obsidian-minimal). It is now included in the theme by default under its MIT license, add the `cards` or `list-cards` CSS class to a note to use it."
     type: info-text
     markdown: true
 -
@@ -1206,7 +1408,7 @@ settings:
 -
     id: anp-misc-element-header
     title: Miscellaneous
-    description: Color Palette Transition, Custom Metadata Button
+    description: Color Palette Transition
     type: heading
     level: 1
     collapsed: true
@@ -1214,10 +1416,6 @@ settings:
     id: anp-color-transition-toggle
     title: Enable Color Transition (WIP)
     description: "Adds a transition when switching palettes, looks really neat :)"
-    type: class-toggle
--
-    id: anp-button-metadata-toggle
-    title: Enable Custom Metadata Button
     type: class-toggle
 -
     id: anp-print
@@ -1286,7 +1484,7 @@ settings:
 -
     id: anp-font-families-header
     title: Font Families
-    description: 
+    description:
     type: heading
     level: 2
     collapsed: true
@@ -1311,7 +1509,7 @@ settings:
 -
     id: anp-font-weight-header
     title: Font Weights
-    description: 
+    description:
     type: heading
     level: 2
     collapsed: true
@@ -1456,7 +1654,7 @@ settings:
 -
     id: anp-header-header
     title: Headings
-    description: 
+    description:
     type: heading
     level: 2
     collapsed: true
@@ -1488,7 +1686,7 @@ settings:
 -
     id: anp-h1-header
     title: H1
-    description: 
+    description:
     type: heading
     level: 3
     collapsed: true
@@ -1513,6 +1711,33 @@ settings:
     title: H1 Line Height
     type: variable-number
     default: 1.2
+-
+    id: h1-style
+    title: H1 Font Style
+    type: variable-select
+    default: normal
+    options:
+    -
+        label: Normal
+        value: normal
+    -
+        label: Italic
+        value: italic
+-
+    id: h1-variant
+    title: H1 Font Variant
+    type: variable-select
+    default: normal
+    options:
+    -
+        label: Normal
+        value: normal
+    -
+        label: Small Caps
+        value: small-caps
+    -
+        label: Full Caps
+        value: uppercase
 -
     id: anp-h1-color-custom
     title: H1 Color
@@ -1572,7 +1797,7 @@ settings:
 -
     id: anp-h2-header
     title: H2
-    description: 
+    description:
     type: heading
     level: 3
     collapsed: true
@@ -1597,6 +1822,33 @@ settings:
     title: H2 Line Height
     type: variable-number
     default: 1.2
+-
+    id: h2-style
+    title: H2 Font Style
+    type: variable-select
+    default: normal
+    options:
+    -
+        label: Normal
+        value: normal
+    -
+        label: Italic
+        value: italic
+-
+    id: h2-variant
+    title: H2 Font Variant
+    type: variable-select
+    default: normal
+    options:
+    -
+        label: Normal
+        value: normal
+    -
+        label: Small Caps
+        value: small-caps
+    -
+        label: Full Caps
+        value: uppercase
 -
     id: anp-h2-color-custom
     title: H2 Color
@@ -1656,7 +1908,7 @@ settings:
 -
     id: anp-h3-header
     title: H3
-    description: 
+    description:
     type: heading
     level: 3
     collapsed: true
@@ -1681,6 +1933,33 @@ settings:
     title: H3 Line Height
     type: variable-number
     default: 1.3
+-
+    id: h3-style
+    title: H3 Font Style
+    type: variable-select
+    default: normal
+    options:
+    -
+        label: Normal
+        value: normal
+    -
+        label: Italic
+        value: italic
+-
+    id: h3-variant
+    title: H3 Font Variant
+    type: variable-select
+    default: normal
+    options:
+    -
+        label: Normal
+        value: normal
+    -
+        label: Small Caps
+        value: small-caps
+    -
+        label: Full Caps
+        value: uppercase
 -
     id: anp-h3-color-custom
     title: H3 Color
@@ -1740,7 +2019,7 @@ settings:
 -
     id: anp-h4-header
     title: H4
-    description: 
+    description:
     type: heading
     level: 3
     collapsed: true
@@ -1765,6 +2044,33 @@ settings:
     title: H4 Line Height
     type: variable-number
     default: 1.4
+-
+    id: h4-style
+    title: H4 Font Style
+    type: variable-select
+    default: normal
+    options:
+    -
+        label: Normal
+        value: normal
+    -
+        label: Italic
+        value: italic
+-
+    id: h4-variant
+    title: H4 Font Variant
+    type: variable-select
+    default: normal
+    options:
+    -
+        label: Normal
+        value: normal
+    -
+        label: Small Caps
+        value: small-caps
+    -
+        label: Full Caps
+        value: uppercase
 -
     id: anp-h4-color-custom
     title: H4 Color
@@ -1824,7 +2130,7 @@ settings:
 -
     id: anp-h5-header
     title: H5
-    description: 
+    description:
     type: heading
     level: 3
     collapsed: true
@@ -1849,6 +2155,33 @@ settings:
     title: H5 Line Height
     type: variable-number
     default: 1.5
+-
+    id: h5-style
+    title: H5 Font Style
+    type: variable-select
+    default: normal
+    options:
+    -
+        label: Normal
+        value: normal
+    -
+        label: Italic
+        value: italic
+-
+    id: h5-variant
+    title: H5 Font Variant
+    type: variable-select
+    default: normal
+    options:
+    -
+        label: Normal
+        value: normal
+    -
+        label: Small Caps
+        value: small-caps
+    -
+        label: Full Caps
+        value: uppercase
 -
     id: anp-h5-color-custom
     title: H5 Color
@@ -1908,7 +2241,7 @@ settings:
 -
     id: anp-h6-header
     title: H6
-    description: 
+    description:
     type: heading
     level: 3
     collapsed: true
@@ -1933,6 +2266,33 @@ settings:
     title: H6 Line Height
     type: variable-number
     default: 1.5
+-
+    id: h6-style
+    title: H6 Font Style
+    type: variable-select
+    default: normal
+    options:
+    -
+        label: Normal
+        value: normal
+    -
+        label: Italic
+        value: italic
+-
+    id: h6-variant
+    title: H6 Font Variant
+    type: variable-select
+    default: normal
+    options:
+    -
+        label: Normal
+        value: normal
+    -
+        label: Small Caps
+        value: small-caps
+    -
+        label: Full Caps
+        value: uppercase
 -
     id: anp-h6-color-custom
     title: H6 Color
@@ -1988,11 +2348,11 @@ settings:
     type: class-toggle
 
 # Typography :: Comments
-  
+
 -
     id: anp-comment-header
     title: Comments
-    description: 
+    description:
     type: heading
     level: 2
     collapsed: true
@@ -2012,7 +2372,7 @@ settings:
 -
     id: anp-decor-header
     title: Text Decoration
-    description: 
+    description:
     type: heading
     level: 2
     collapsed: true
@@ -2174,6 +2534,28 @@ settings:
         label: Lavender
         value: anp-highlight-lavender
 
+# File Editor & Markdown Elements :: Properties Card
+
+-
+    id: anp-properties-card-header
+    title: Properties Card
+    description: Card-style container around the properties block
+    type: heading
+    level: 2
+    collapsed: true
+-
+    id: anp-properties-card-toggle
+    title: Enable Properties Card
+    type: class-toggle
+-
+    id: properties-card-background-opacity
+    title: Card background opacity
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 1
+    step: 0.05
+
 # Workspace
 
 -
@@ -2203,7 +2585,7 @@ settings:
 -
     id: colorful-frame
     title: Colorful Frame
-    description: 
+    description:
     type: heading
     level: 2
     collapsed: true
@@ -2250,16 +2632,8 @@ settings:
     level: 2
     collapsed: true
 -
-    id: anp-custom-vault-toggle
-    title: Enable custom vault title
-    type: class-toggle
--
     id: anp-file-icons
     title: Enable file icons
-    type: class-toggle
--
-    id: anp-floating-header
-    title: Enable floating vault title
     type: class-toggle
 -
     id: anp-collapse-folders
@@ -2283,7 +2657,7 @@ settings:
 -
     id: anp-pdf-viewer-header
     title: PDF Viewer
-    description: 
+    description:
     type: heading
     level: 2
     collapsed: true
@@ -2303,16 +2677,629 @@ settings:
 -
     id: anp-rainbow-section-header
     title: Rainbow Folders
-    description: 
+    description:
     type: heading
     level: 2
     collapsed: true
 -
-    id: anuppuccin-url-custom-rainbow-colors
-    title: Custom rainbow folder colors snippet
-    description: "Download the snippet through [this link](https://github.com/AnubisNekhet/AnuPpuccin/blob/main/snippets/custom-rainbow-colors.css)."
-    type: info-text
-    markdown: true
+    id: anp-custom-rainbow-colors
+    title: Extended Rainbow Folder Colors
+    description: Custom repeating color count and per-folder-position color assignment
+    type: heading
+    level: 3
+    collapsed: true
+-
+    id: rainbow-color-repeat
+    title: Repeating color count
+    type: class-select
+    allowEmpty: false
+    default: rainbow-repeat-11
+    options:
+    -
+        label: 1
+        value: rainbow-repeat-1
+    -
+        label: 2
+        value: rainbow-repeat-2
+    -
+        label: 3
+        value: rainbow-repeat-3
+    -
+        label: 4
+        value: rainbow-repeat-4
+    -
+        label: 5
+        value: rainbow-repeat-5
+    -
+        label: 6
+        value: rainbow-repeat-6
+    -
+        label: 7
+        value: rainbow-repeat-7
+    -
+        label: 8
+        value: rainbow-repeat-8
+    -
+        label: 9
+        value: rainbow-repeat-9
+    -
+        label: 10
+        value: rainbow-repeat-10
+    -
+        label: 11
+        value: rainbow-repeat-11
+-
+    id: rainbow-color-1-default
+    title: Rainbow Color 1
+    type: class-select
+    allowEmpty: false
+    default: rainbow-color-1-red
+    options:
+    -
+        label: Accent
+        value: rainbow-color-1-accent
+    -
+        label: Rosewater
+        value: rainbow-color-1-rosewater
+    -
+        label: Flamingo
+        value: rainbow-color-1-flamingo
+    -
+        label: Pink
+        value: rainbow-color-1-pink
+    -
+        label: Mauve
+        value: rainbow-color-1-mauve
+    -
+        label: Red
+        value: rainbow-color-1-red
+    -
+        label: Maroon
+        value: rainbow-color-1-maroon
+    -
+        label: Peach
+        value: rainbow-color-1-peach
+    -
+        label: Yellow
+        value: rainbow-color-1-yellow
+    -
+        label: Green
+        value: rainbow-color-1-green
+    -
+        label: Teal
+        value: rainbow-color-1-teal
+    -
+        label: Sky
+        value: rainbow-color-1-sky
+    -
+        label: Sapphire
+        value: rainbow-color-1-sapphire
+    -
+        label: Blue
+        value: rainbow-color-1-blue
+    -
+        label: Lavender
+        value: rainbow-color-1-lavender
+-
+    id: rainbow-color-2-default
+    title: Rainbow Color 2
+    type: class-select
+    allowEmpty: false
+    default: rainbow-color-2-maroon
+    options:
+    -
+        label: Accent
+        value: rainbow-color-2-accent
+    -
+        label: Rosewater
+        value: rainbow-color-2-rosewater
+    -
+        label: Flamingo
+        value: rainbow-color-2-flamingo
+    -
+        label: Pink
+        value: rainbow-color-2-pink
+    -
+        label: Mauve
+        value: rainbow-color-2-mauve
+    -
+        label: Red
+        value: rainbow-color-2-red
+    -
+        label: Maroon
+        value: rainbow-color-2-maroon
+    -
+        label: Peach
+        value: rainbow-color-2-peach
+    -
+        label: Yellow
+        value: rainbow-color-2-yellow
+    -
+        label: Green
+        value: rainbow-color-2-green
+    -
+        label: Teal
+        value: rainbow-color-2-teal
+    -
+        label: Sky
+        value: rainbow-color-2-sky
+    -
+        label: Sapphire
+        value: rainbow-color-2-sapphire
+    -
+        label: Blue
+        value: rainbow-color-2-blue
+    -
+        label: Lavender
+        value: rainbow-color-2-lavender
+-
+    id: rainbow-color-3-default
+    title: Rainbow Color 3
+    type: class-select
+    allowEmpty: false
+    default: rainbow-color-3-peach
+    options:
+    -
+        label: Accent
+        value: rainbow-color-3-accent
+    -
+        label: Rosewater
+        value: rainbow-color-3-rosewater
+    -
+        label: Flamingo
+        value: rainbow-color-3-flamingo
+    -
+        label: Pink
+        value: rainbow-color-3-pink
+    -
+        label: Mauve
+        value: rainbow-color-3-mauve
+    -
+        label: Red
+        value: rainbow-color-3-red
+    -
+        label: Maroon
+        value: rainbow-color-3-maroon
+    -
+        label: Peach
+        value: rainbow-color-3-peach
+    -
+        label: Yellow
+        value: rainbow-color-3-yellow
+    -
+        label: Green
+        value: rainbow-color-3-green
+    -
+        label: Teal
+        value: rainbow-color-3-teal
+    -
+        label: Sky
+        value: rainbow-color-3-sky
+    -
+        label: Sapphire
+        value: rainbow-color-3-sapphire
+    -
+        label: Blue
+        value: rainbow-color-3-blue
+    -
+        label: Lavender
+        value: rainbow-color-3-lavender
+-
+    id: rainbow-color-4-default
+    title: Rainbow Color 4
+    type: class-select
+    allowEmpty: false
+    default: rainbow-color-4-yellow
+    options:
+    -
+        label: Accent
+        value: rainbow-color-4-accent
+    -
+        label: Rosewater
+        value: rainbow-color-4-rosewater
+    -
+        label: Flamingo
+        value: rainbow-color-4-flamingo
+    -
+        label: Pink
+        value: rainbow-color-4-pink
+    -
+        label: Mauve
+        value: rainbow-color-4-mauve
+    -
+        label: Red
+        value: rainbow-color-4-red
+    -
+        label: Maroon
+        value: rainbow-color-4-maroon
+    -
+        label: Peach
+        value: rainbow-color-4-peach
+    -
+        label: Yellow
+        value: rainbow-color-4-yellow
+    -
+        label: Green
+        value: rainbow-color-4-green
+    -
+        label: Teal
+        value: rainbow-color-4-teal
+    -
+        label: Sky
+        value: rainbow-color-4-sky
+    -
+        label: Sapphire
+        value: rainbow-color-4-sapphire
+    -
+        label: Blue
+        value: rainbow-color-4-blue
+    -
+        label: Lavender
+        value: rainbow-color-4-lavender
+-
+    id: rainbow-color-5-default
+    title: Rainbow Color 5
+    type: class-select
+    allowEmpty: false
+    default: rainbow-color-5-green
+    options:
+    -
+        label: Accent
+        value: rainbow-color-5-accent
+    -
+        label: Rosewater
+        value: rainbow-color-5-rosewater
+    -
+        label: Flamingo
+        value: rainbow-color-5-flamingo
+    -
+        label: Pink
+        value: rainbow-color-5-pink
+    -
+        label: Mauve
+        value: rainbow-color-5-mauve
+    -
+        label: Red
+        value: rainbow-color-5-red
+    -
+        label: Maroon
+        value: rainbow-color-5-maroon
+    -
+        label: Peach
+        value: rainbow-color-5-peach
+    -
+        label: Yellow
+        value: rainbow-color-5-yellow
+    -
+        label: Green
+        value: rainbow-color-5-green
+    -
+        label: Teal
+        value: rainbow-color-5-teal
+    -
+        label: Sky
+        value: rainbow-color-5-sky
+    -
+        label: Sapphire
+        value: rainbow-color-5-sapphire
+    -
+        label: Blue
+        value: rainbow-color-5-blue
+    -
+        label: Lavender
+        value: rainbow-color-5-lavender
+-
+    id: rainbow-color-6-default
+    title: Rainbow Color 6
+    type: class-select
+    allowEmpty: false
+    default: rainbow-color-6-teal
+    options:
+    -
+        label: Accent
+        value: rainbow-color-6-accent
+    -
+        label: Rosewater
+        value: rainbow-color-6-rosewater
+    -
+        label: Flamingo
+        value: rainbow-color-6-flamingo
+    -
+        label: Pink
+        value: rainbow-color-6-pink
+    -
+        label: Mauve
+        value: rainbow-color-6-mauve
+    -
+        label: Red
+        value: rainbow-color-6-red
+    -
+        label: Maroon
+        value: rainbow-color-6-maroon
+    -
+        label: Peach
+        value: rainbow-color-6-peach
+    -
+        label: Yellow
+        value: rainbow-color-6-yellow
+    -
+        label: Green
+        value: rainbow-color-6-green
+    -
+        label: Teal
+        value: rainbow-color-6-teal
+    -
+        label: Sky
+        value: rainbow-color-6-sky
+    -
+        label: Sapphire
+        value: rainbow-color-6-sapphire
+    -
+        label: Blue
+        value: rainbow-color-6-blue
+    -
+        label: Lavender
+        value: rainbow-color-6-lavender
+-
+    id: rainbow-color-7-default
+    title: Rainbow Color 7
+    type: class-select
+    allowEmpty: false
+    default: rainbow-color-7-sky
+    options:
+    -
+        label: Accent
+        value: rainbow-color-7-accent
+    -
+        label: Rosewater
+        value: rainbow-color-7-rosewater
+    -
+        label: Flamingo
+        value: rainbow-color-7-flamingo
+    -
+        label: Pink
+        value: rainbow-color-7-pink
+    -
+        label: Mauve
+        value: rainbow-color-7-mauve
+    -
+        label: Red
+        value: rainbow-color-7-red
+    -
+        label: Maroon
+        value: rainbow-color-7-maroon
+    -
+        label: Peach
+        value: rainbow-color-7-peach
+    -
+        label: Yellow
+        value: rainbow-color-7-yellow
+    -
+        label: Green
+        value: rainbow-color-7-green
+    -
+        label: Teal
+        value: rainbow-color-7-teal
+    -
+        label: Sky
+        value: rainbow-color-7-sky
+    -
+        label: Sapphire
+        value: rainbow-color-7-sapphire
+    -
+        label: Blue
+        value: rainbow-color-7-blue
+    -
+        label: Lavender
+        value: rainbow-color-7-lavender
+-
+    id: rainbow-color-8-default
+    title: Rainbow Color 8
+    type: class-select
+    allowEmpty: false
+    default: rainbow-color-8-sapphire
+    options:
+    -
+        label: Accent
+        value: rainbow-color-8-accent
+    -
+        label: Rosewater
+        value: rainbow-color-8-rosewater
+    -
+        label: Flamingo
+        value: rainbow-color-8-flamingo
+    -
+        label: Pink
+        value: rainbow-color-8-pink
+    -
+        label: Mauve
+        value: rainbow-color-8-mauve
+    -
+        label: Red
+        value: rainbow-color-8-red
+    -
+        label: Maroon
+        value: rainbow-color-8-maroon
+    -
+        label: Peach
+        value: rainbow-color-8-peach
+    -
+        label: Yellow
+        value: rainbow-color-8-yellow
+    -
+        label: Green
+        value: rainbow-color-8-green
+    -
+        label: Teal
+        value: rainbow-color-8-teal
+    -
+        label: Sky
+        value: rainbow-color-8-sky
+    -
+        label: Sapphire
+        value: rainbow-color-8-sapphire
+    -
+        label: Blue
+        value: rainbow-color-8-blue
+    -
+        label: Lavender
+        value: rainbow-color-8-lavender
+-
+    id: rainbow-color-9-default
+    title: Rainbow Color 9
+    type: class-select
+    allowEmpty: false
+    default: rainbow-color-9-blue
+    options:
+    -
+        label: Accent
+        value: rainbow-color-9-accent
+    -
+        label: Rosewater
+        value: rainbow-color-9-rosewater
+    -
+        label: Flamingo
+        value: rainbow-color-9-flamingo
+    -
+        label: Pink
+        value: rainbow-color-9-pink
+    -
+        label: Mauve
+        value: rainbow-color-9-mauve
+    -
+        label: Red
+        value: rainbow-color-9-red
+    -
+        label: Maroon
+        value: rainbow-color-9-maroon
+    -
+        label: Peach
+        value: rainbow-color-9-peach
+    -
+        label: Yellow
+        value: rainbow-color-9-yellow
+    -
+        label: Green
+        value: rainbow-color-9-green
+    -
+        label: Teal
+        value: rainbow-color-9-teal
+    -
+        label: Sky
+        value: rainbow-color-9-sky
+    -
+        label: Sapphire
+        value: rainbow-color-9-sapphire
+    -
+        label: Blue
+        value: rainbow-color-9-blue
+    -
+        label: Lavender
+        value: rainbow-color-9-lavender
+-
+    id: rainbow-color-10-default
+    title: Rainbow Color 10
+    type: class-select
+    allowEmpty: false
+    default: rainbow-color-10-lavender
+    options:
+    -
+        label: Accent
+        value: rainbow-color-10-accent
+    -
+        label: Rosewater
+        value: rainbow-color-10-rosewater
+    -
+        label: Flamingo
+        value: rainbow-color-10-flamingo
+    -
+        label: Pink
+        value: rainbow-color-10-pink
+    -
+        label: Mauve
+        value: rainbow-color-10-mauve
+    -
+        label: Red
+        value: rainbow-color-10-red
+    -
+        label: Maroon
+        value: rainbow-color-10-maroon
+    -
+        label: Peach
+        value: rainbow-color-10-peach
+    -
+        label: Yellow
+        value: rainbow-color-10-yellow
+    -
+        label: Green
+        value: rainbow-color-10-green
+    -
+        label: Teal
+        value: rainbow-color-10-teal
+    -
+        label: Sky
+        value: rainbow-color-10-sky
+    -
+        label: Sapphire
+        value: rainbow-color-10-sapphire
+    -
+        label: Blue
+        value: rainbow-color-10-blue
+    -
+        label: Lavender
+        value: rainbow-color-10-lavender
+-
+    id: rainbow-color-11-default
+    title: Rainbow Color 11
+    type: class-select
+    allowEmpty: false
+    default: rainbow-color-11-mauve
+    options:
+    -
+        label: Accent
+        value: rainbow-color-11-accent
+    -
+        label: Rosewater
+        value: rainbow-color-11-rosewater
+    -
+        label: Flamingo
+        value: rainbow-color-11-flamingo
+    -
+        label: Pink
+        value: rainbow-color-11-pink
+    -
+        label: Mauve
+        value: rainbow-color-11-mauve
+    -
+        label: Red
+        value: rainbow-color-11-red
+    -
+        label: Maroon
+        value: rainbow-color-11-maroon
+    -
+        label: Peach
+        value: rainbow-color-11-peach
+    -
+        label: Yellow
+        value: rainbow-color-11-yellow
+    -
+        label: Green
+        value: rainbow-color-11-green
+    -
+        label: Teal
+        value: rainbow-color-11-teal
+    -
+        label: Sky
+        value: rainbow-color-11-sky
+    -
+        label: Sapphire
+        value: rainbow-color-11-sapphire
+    -
+        label: Blue
+        value: rainbow-color-11-blue
+    -
+        label: Lavender
+        value: rainbow-color-11-lavender
 -
     id: anp-alt-rainbow-style
     title: Rainbow style
@@ -2335,7 +3322,7 @@ settings:
 -
     id: anp-full-rainbow-folder-settings
     title: Full Folder Settings
-    description: 
+    description:
     type: heading
     level: 3
     collapsed: true
@@ -2363,7 +3350,7 @@ settings:
 -
     id: anp-simple-rainbow-folder-settings
     title: Simple Folder Settings
-    description: 
+    description:
     type: heading
     level: 3
     collapsed: true
@@ -2393,7 +3380,7 @@ settings:
 -
     id: anp-stacked-tabs-header
     title: Stacked Tabs
-    description: 
+    description:
     type: heading
     level: 2
     collapsed: true
@@ -2440,7 +3427,7 @@ settings:
 -
     id: anp-alt-tab-header
     title: Tabs
-    description: 
+    description:
     type: heading
     level: 2
     collapsed: true
@@ -2539,7 +3526,7 @@ settings:
 -
     id: anp-safari-vanilla-tab-header
     title: Vanilla Safari-style Tab Settings
-    description: 
+    description:
     type: heading
     level: 3
     collapsed: true
@@ -2553,7 +3540,7 @@ settings:
 -
     id: anp-translucency-header
     title: Translucency
-    description: 
+    description:
     type: heading
     level: 2
     collapsed: true
@@ -2597,13 +3584,19 @@ settings:
     id: anp-hide-borders
     title: Hide borders
     type: class-toggle
+-
+    id: anp-match-ribbon-padding
+    title: Match right padding to the ribbon
+    description: Widen the right outer spacing to the ribbon, so both sides match while the ribbon is shown. Applies to the border and cards layouts
+    type: class-toggle
+    default: false
 
 # Workspace :: Workspace Layout :: Card Layout
 
 -
     id: anp-layout-card
     title: Card Layout Settings
-    description: 
+    description:
     type: heading
     level: 3
     collapsed: true
@@ -2634,13 +3627,9 @@ settings:
     title: Enable card format for actions
     type: class-toggle
 -
-    id: anp-card-layout-filebrowser
-    title: Enable card format for file browser
-    type: class-toggle
--
     id: anp-layout-border
     title: Border Layout Settings
-    description: 
+    description:
     type: heading
     level: 3
     collapsed: true
@@ -2668,20 +3657,26 @@ settings:
     collapsed: true
 -
     id: anuppuccin-url-donate
-    title: Buy Me a Coffee
+    title: Support the Theme on Ko-Fi
+    description: "[https://ko-fi.com/erd](https://ko-fi.com/erd)"
+    type: info-text
+    markdown: true
+-
+    id: anuppuccin-url-donate-anubis
+    title: Support the Original Developer on Buy Me a Coffee
     description: "[https://www.buymeacoffee.com/anubisnekhet](https://www.buymeacoffee.com/anubisnekhet)"
     type: info-text
     markdown: true
 -
     id: anuppuccin-url-star-repo
     title: Star the Theme on GitHub
-    description: "[https://github.com/anubisnekhet/anuppuccin](https://github.com/anubisnekhet/anuppuccin)"
+    description: "[https://github.com/AnuPpuccin/AnuPpuccin](https://github.com/AnuPpuccin/AnuPpuccin)"
     type: info-text
     markdown: true
 -
     id: anuppuccin-url-submit-issue
     title: Submit an Issue on GitHub
-    description: "[https://github.com/anubisnekhet/anuppuccin/issues](https://github.com/anubisnekhet/anuppuccin/issues)"
+    description: "[https://github.com/AnuPpuccin/AnuPpuccin/issues](https://github.com/AnuPpuccin/AnuPpuccin/issues)"
     type: info-text
     markdown: true
 
