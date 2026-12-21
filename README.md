@@ -1,4 +1,5 @@
-<p align="center"> <img src="assets/gh-preview.webp" alt="Preview of AnuPpuccin, A clean, minimal, highly-customizable Obsidian theme"> </p>
+# NeoPpuccin
+NeoPpuccin is my personal fork of AnuPpuccin and is only used to test new features and changes before they are merged into AnuPpuccin. It is not recommended to use NeoPpuccin as your main theme, as it may contain bugs and unfinished features.
 
 ## Table of Contents
 
